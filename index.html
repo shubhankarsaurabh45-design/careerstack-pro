@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CareerStack — Internship Application Tracker, Thinking Lab & Adaptive DSA Hub</title>
+    <title>CareerStack Pro — Internship Application Tracker, Thinking Lab &amp; Adaptive DSA Hub</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome for icons -->
@@ -399,23 +399,6 @@
                 </div>
             </div>
 
-            <!-- Monetization / Ad Slot (Ready for Google AdSense or Direct Sponsors) -->
-            <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-rectangle-ad text-lg"></i>
-                    </div>
-                    <div>
-                        <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-slate-100 text-slate-500">Sponsored &bull; Ad Slot</span>
-                        <h4 class="text-sm font-bold text-slate-900 mt-0.5">Master System Design &amp; DSA Interviews 2x Faster</h4>
-                        <p class="text-xs text-slate-500">Replace this slot with your Google AdSense <code class="font-mono">&lt;ins class="adsbygoogle"&gt;</code> snippet or direct sponsor banner.</p>
-                    </div>
-                </div>
-                <button type="button" onclick="openMonetizeInfo()" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-bold shrink-0 cursor-pointer">
-                    <i class="fa-solid fa-circle-info mr-1"></i> Ad Setup Guide
-                </button>
-            </div>
-
             <!-- Data Table View -->
             <div id="pipeline-table-wrapper" class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
                 <div class="overflow-x-auto">
@@ -513,6 +496,7 @@
                         </button>
                     </div>
                     <div id="arena-jd-analysis" class="text-xs sm:text-sm text-slate-600 space-y-2.5 bg-slate-50 border border-slate-200/80 rounded-xl p-4"></div>
+                    <div id="arena-company-tags" class="mt-3 flex flex-wrap items-center gap-2"></div>
                 </div>
 
                 <!-- AI-Curated Company YouTube Interview Videos -->
@@ -866,6 +850,8 @@
                     <div class="flex flex-col sm:flex-row gap-2">
                         <input type="text" id="ai-prompt-idea" placeholder="Optional focus (e.g. sliding window, hash map, DP)..."
                             class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-violet-500">
+                        <input type="password" id="gemini-api-key-input" placeholder="Gemini API key (optional)"
+                            class="sm:w-48 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-violet-500">
                         <button type="button" onclick="generateAiDraftForCustomProblem()"
                             class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-xs cursor-pointer shrink-0">
                             <i class="fa-solid fa-bolt mr-1"></i> Generate AI Draft
@@ -1269,8 +1255,8 @@
             </div>
             <div class="p-6 space-y-4">
                 <div id="auth-status-banner" class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900">
-                    <div class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-cloud"></i> <span id="cloud-sync-status">Connecting to cloud...</span></div>
-                    <div class="mt-1 font-mono text-[10px] break-all">User ID: <span id="display-user-id">Loading...</span></div>
+                    <div class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-cloud"></i> <span id="cloud-sync-status">Account &amp; Sync Ready</span></div>
+                    <div class="mt-1 font-mono text-[10px] break-all">User ID: <span id="display-user-id">Guest (not signed in)</span></div>
                 </div>
 
                 <div class="space-y-3">
@@ -1280,7 +1266,12 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Password</label>
-                        <input type="password" id="auth-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                        <div class="relative">
+                            <input type="password" id="auth-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 pr-11 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                            <button type="button" onclick="toggleAuthPasswordVisibility()" id="toggle-auth-password-btn" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-indigo-600 cursor-pointer" title="Show or hide password" aria-label="Show or hide password">
+                                <i id="toggle-auth-password-icon" class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -1311,29 +1302,6 @@
         </div>
     </div>
 
-    <!-- Monetization Info Modal -->
-    <div id="monetize-modal" class="fixed inset-0 z-[65] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="px-6 py-5 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
-                <div>
-                    <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-600">Monetization Guide</div>
-                    <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">How to Monetize CareerStack</h3>
-                </div>
-                <button type="button" onclick="closeMonetizeInfo()" class="w-9 h-9 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-3 text-xs text-slate-600 leading-relaxed">
-                <p><strong class="text-slate-900">1. Google AdSense:</strong> Host your site on a public domain (e.g. GitHub Pages, Netlify, Vercel), apply for Google AdSense, and paste your <code class="font-mono">&lt;ins class="adsbygoogle"&gt;</code> unit into the sponsored ad slot banner.</p>
-                <p><strong class="text-slate-900">2. Direct Sponsors &amp; Affiliates:</strong> Partner with interview-prep platforms, resume builders, or coding bootcamps for fixed monthly banner sponsorships or affiliate referral links.</p>
-                <p><strong class="text-slate-900">3. Freemium Pro Tier:</strong> Offer unlimited AI mock interviews, automated email reminders, and ad-free workspace for a small monthly subscription.</p>
-                <div class="pt-3 flex justify-end">
-                    <button type="button" onclick="closeMonetizeInfo()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">Got it</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Notification Toast -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center space-x-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
         <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
@@ -1346,6 +1314,174 @@
             serviceId: '',
             templateId: ''
         };
+    </script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDoD3rnzwLnLODwPZxnGe-XAmWRtNBZd8Q",
+            authDomain: "careerstack-pro.firebaseapp.com",
+            projectId: "careerstack-pro",
+            storageBucket: "careerstack-pro.firebasestorage.app",
+            messagingSenderId: "897636963842",
+            appId: "1:897636963842:web:65f2c8bd3ca47e40aff91b",
+            measurementId: "G-G40QCQQ3G3"
+        };
+
+        const appId = "careerstack-pro";
+        const app = initializeApp(firebaseConfig);
+        try { getAnalytics(app); } catch (_) {}
+
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        let currentCloudUser = null;
+
+        function updateAuthBannerUI(user, statusText) {
+            const statusEl = document.getElementById('cloud-sync-status');
+            const uidEl = document.getElementById('display-user-id');
+            const headerLabel = document.getElementById('auth-header-label');
+            const signOutBtn = document.getElementById('auth-signout-btn');
+
+            if (statusEl && statusText) statusEl.textContent = statusText;
+            if (uidEl) uidEl.textContent = user ? `${user.email || user.uid} (${user.uid})` : 'Guest (not signed in)';
+            if (headerLabel) headerLabel.textContent = user ? (user.email ? user.email.split('@')[0] : 'Synced') : 'Account & Sync';
+            if (signOutBtn) signOutBtn.classList.toggle('hidden', !user);
+        }
+
+        async function pullUserCloudData(uid) {
+            const userDocRef = doc(db, 'artifacts', appId, 'users', uid, 'profile', 'careerstack_state');
+            const snap = await getDoc(userDocRef);
+            if (!snap.exists()) return false;
+
+            const remote = snap.data() || {};
+            if (Array.isArray(remote.applications)) {
+                window.applications = remote.applications.map(window.normalizeApplication || (x => x));
+                localStorage.setItem('careerstack_applications', JSON.stringify(window.applications));
+            }
+            if (Array.isArray(remote.solvedSheetIds)) {
+                window.solvedSheetIds = remote.solvedSheetIds;
+                localStorage.setItem('careerstack_solved_dsa_ids', JSON.stringify(window.solvedSheetIds));
+            }
+            if (Array.isArray(remote.customDsaProblems)) {
+                window.customDsaProblems = remote.customDsaProblems;
+                localStorage.setItem('careerstack_custom_dsa_problems', JSON.stringify(window.customDsaProblems));
+            }
+            if (typeof window.saveAndRefresh === 'function') window.saveAndRefresh();
+            return true;
+        }
+
+        async function pushUserCloudData(uid, showSuccessToast = false) {
+            if (!uid) return false;
+            const userDocRef = doc(db, 'artifacts', appId, 'users', uid, 'profile', 'careerstack_state');
+            await setDoc(userDocRef, {
+                applications: Array.isArray(window.applications) ? window.applications : [],
+                solvedSheetIds: Array.isArray(window.solvedSheetIds) ? window.solvedSheetIds : [],
+                customDsaProblems: Array.isArray(window.customDsaProblems) ? window.customDsaProblems : [],
+                updatedAt: new Date().toISOString()
+            }, { merge: true });
+
+            updateAuthBannerUI(currentCloudUser, `Cloud Synced (${new Date().toLocaleTimeString()})`);
+            if (showSuccessToast && typeof window.showToast === 'function') {
+                window.showToast('Synced to Cloud!', 'success');
+            }
+            return true;
+        }
+
+        window.handleUserIdSignIn = async function () {
+            const email = (document.getElementById('auth-email')?.value || '').trim();
+            const password = document.getElementById('auth-password')?.value || '';
+            if (!email || !password) {
+                window.showToast?.('Enter both email and password.', 'error');
+                return;
+            }
+            try {
+                updateAuthBannerUI(null, 'Signing in...');
+                const cred = await signInWithEmailAndPassword(auth, email, password);
+                currentCloudUser = cred.user;
+                await pullUserCloudData(cred.user.uid);
+                updateAuthBannerUI(cred.user, 'Signed in & Cloud Synced');
+                window.showToast?.('Signed in successfully!', 'success');
+            } catch (err) {
+                updateAuthBannerUI(null, 'Sign-in failed');
+                window.showToast?.(err.message || 'Sign-in failed.', 'error');
+            }
+        };
+
+        window.handleUserIdSignUp = async function () {
+            const email = (document.getElementById('auth-email')?.value || '').trim();
+            const password = document.getElementById('auth-password')?.value || '';
+            if (!email || password.length < 6) {
+                window.showToast?.('Use a valid email and password (6+ chars).', 'error');
+                return;
+            }
+            try {
+                updateAuthBannerUI(null, 'Creating account...');
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                currentCloudUser = cred.user;
+                await pushUserCloudData(cred.user.uid, false);
+                updateAuthBannerUI(cred.user, 'Account created & Synced');
+                window.showToast?.('Account created & synced to cloud!', 'success');
+            } catch (err) {
+                updateAuthBannerUI(null, 'Account creation failed');
+                window.showToast?.(err.message || 'Could not create account.', 'error');
+            }
+        };
+
+        window.syncToCloudNow = async function () {
+            const uid = currentCloudUser?.uid || auth.currentUser?.uid;
+            if (!uid) {
+                window.showToast?.('Sign in first to sync across devices.', 'error');
+                return;
+            }
+            try {
+                updateAuthBannerUI(currentCloudUser, 'Syncing to Cloud...');
+                await pushUserCloudData(uid, true);
+            } catch (err) {
+                updateAuthBannerUI(currentCloudUser, 'Cloud sync error');
+                window.showToast?.(err.message || 'Sync failed.', 'error');
+            }
+        };
+
+        window.handleUserSignOut = async function () {
+            try {
+                await signOut(auth);
+                currentCloudUser = null;
+                updateAuthBannerUI(null, 'Signed out (Guest mode)');
+                window.showToast?.('Signed out.', 'success');
+            } catch (err) {
+                window.showToast?.(err.message || 'Sign-out failed.', 'error');
+            }
+        };
+
+        onAuthStateChanged(auth, async (user) => {
+            currentCloudUser = user || null;
+            if (user) {
+                updateAuthBannerUI(user, 'Loading cloud profile...');
+                try {
+                    const hadRemote = await pullUserCloudData(user.uid);
+                    if (!hadRemote) await pushUserCloudData(user.uid, false);
+                    updateAuthBannerUI(user, 'Cloud Sync Active');
+                } catch (err) {
+                    updateAuthBannerUI(user, 'Cloud read error');
+                }
+            } else {
+                updateAuthBannerUI(null, 'Account & Sync Ready');
+            }
+        });
     </script>
     <script>
         // =========================================================================
@@ -2361,6 +2497,27 @@
             }
         }
 
+        function openAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function toggleAuthPasswordVisibility() {
+            const input = document.getElementById('auth-password');
+            const icon = document.getElementById('toggle-auth-password-icon');
+            if (!input) return;
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            if (icon) {
+                icon.className = isHidden ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+            }
+        }
+
         function runReminderCheck(manual = false) {
             const upcoming = applications.filter(a => a.interviewDatetime || a.actionDue);
             if (manual) {
@@ -2387,55 +2544,177 @@
                     "Uber | Data & ML Intern | Gurugram | Rejected | ₹85,000/mo"
                 ].join("\n"),
                 csv: [
-                    "Company,Role,Location,Status,Stipend",
-                    "Atlassian,Software Engineer Intern,Bengaluru,Interviewing,₹90,000/mo",
-                    "CRED,Frontend Intern,Bengaluru,Applied,₹70,000/mo",
-                    "PhonePe,SDE Intern,Remote,Selected,₹75,000/mo"
+                    "company,role,location,status,stipend",
+                    "Google,Software Engineering Intern,Bengaluru,Interviewing,₹95000/mo",
+                    "Razorpay,Backend Intern,Remote,Applied,₹65000/mo"
                 ].join("\n"),
                 json: JSON.stringify([
-                    {
-                        company: "Datadog",
-                        role: "Software Engineering Intern",
-                        location: "New York, NY",
-                        status: "Interviewing",
-                        stipend: "$58/hr",
-                        notes: "OA passed; systems & coding loop scheduled."
-                    },
-                    {
-                        company: "Swiggy",
-                        role: "Product & Backend Intern",
-                        location: "Bengaluru",
-                        status: "Applied",
-                        stipend: "₹60,000/mo",
-                        notes: "Applied via campus portal."
-                    }
+                    { company: "Google", role: "SWE Intern", location: "Bengaluru", status: "Interviewing", stipend: "₹95,000/mo" },
+                    { company: "Stripe", role: "Backend Intern", location: "Remote", status: "Selected", stipend: "$60/hr" }
                 ], null, 2)
             };
-
             const textarea = document.getElementById('raw-input-text');
             if (textarea) {
                 textarea.value = examples[format] || examples.lines;
                 previewRawInput();
-                showToast(`Inserted ${format.toUpperCase()} application example!`, 'success');
             }
         }
 
-        function applyPrewrittenDefaults() {
-            document.getElementById('custom-dsa-title').value = 'Count Elements Greater Than K';
-            document.getElementById('custom-dsa-desc').value = 'Given an integer array nums and an integer k, return the count of elements strictly greater than k.';
-            document.getElementById('custom-dsa-sample').value = 'Input: nums = [3, 8, 1, 10, 5], k = 4\nOutput: 3';
-            document.getElementById('custom-dsa-starter').value = 'function solve(nums, k) {\n  // Return count of elements > k\n  \n}';
-            document.getElementById('custom-dsa-ref').value = 'function solve(nums, k) {\n  return nums.filter(x => x > k).length;\n}';
-            document.getElementById('custom-dsa-tests').value = JSON.stringify([
-                { args: [[3, 8, 1, 10, 5], 4], expected: 3 },
-                { args: [[1, 2, 3], 5], expected: 0 }
-            ], null, 2);
+        function closeRawInputModal() {
+            const modal = document.getElementById('raw-input-modal');
+            if (modal) modal.classList.add('hidden');
         }
 
-        function generateAiDraftForCustomProblem() {
+        function parseRawInputRecords(rawText) {
+            const text = (rawText || '').trim();
+            if (!text) return [];
+
+            // 1. Try JSON array or object
+            if (text.startsWith('[') || text.startsWith('{')) {
+                try {
+                    const parsed = JSON.parse(text);
+                    const arr = Array.isArray(parsed) ? parsed : [parsed];
+                    return arr
+                        .filter(item => item && (item.company || item.role))
+                        .map(item => normalizeApplication({
+                            id: 'app_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                            company: String(item.company || 'Unknown Company').trim(),
+                            role: String(item.role || 'Software Engineering Intern').trim(),
+                            location: String(item.location || 'Remote').trim(),
+                            status: ['Applied', 'Interviewing', 'Selected', 'Rejected'].includes(item.status) ? item.status : 'Applied',
+                            stipend: String(item.stipend || '').trim(),
+                            dateApplied: item.dateApplied || new Date().toISOString().split('T')[0],
+                            type: item.type || 'Full-Time Intern',
+                            notes: String(item.notes || 'Imported from Raw Input').trim()
+                        }));
+                } catch (_) {
+                    // Fall through to line/CSV parsing
+                }
+            }
+
+            // 2. Parse delimited lines (CSV / TSV / pipe / dash)
+            const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const records = [];
+            lines.forEach((line, idx) => {
+                if (idx === 0 && /^company\s*[,|\t]/i.test(line)) return; // Skip CSV header row
+                const delimiter = line.includes('|') ? '|' : (line.includes('\t') ? '\t' : (line.includes(',') ? ',' : ' - '));
+                const parts = line.split(delimiter).map(p => p.trim()).filter(Boolean);
+                if (parts.length === 0) return;
+
+                const validStatuses = ['Applied', 'Interviewing', 'Selected', 'Rejected'];
+                const rawStatus = parts[3] || 'Applied';
+                const status = validStatuses.find(s => s.toLowerCase() === rawStatus.toLowerCase()) || 'Applied';
+
+                records.push(normalizeApplication({
+                    id: 'app_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 5),
+                    company: parts[0],
+                    role: parts[1] || 'Software Engineering Intern',
+                    location: parts[2] || 'Remote',
+                    status,
+                    stipend: parts[4] || '',
+                    dateApplied: new Date().toISOString().split('T')[0],
+                    type: 'Full-Time Intern',
+                    notes: 'Imported from Raw Input'
+                }));
+            });
+            return records;
+        }
+
+        function previewRawInput() {
+            const text = document.getElementById('raw-input-text')?.value || '';
+            const previewEl = document.getElementById('raw-input-preview');
+            if (!previewEl) return;
+            const records = parseRawInputRecords(text);
+            if (records.length === 0) {
+                previewEl.innerHTML = `Detected <strong>0</strong> application record(s) ready to load.`;
+                return;
+            }
+            const sample = records.slice(0, 3).map(r =>
+                `<div class="mt-1 text-[11px] font-mono text-slate-700">&bull; ${escapeHtml(r.company)} — ${escapeHtml(r.role)} (${escapeHtml(r.status)})</div>`
+            ).join('');
+            previewEl.innerHTML = `Detected <strong>${records.length}</strong> application record(s) ready to load:${sample}`;
+        }
+
+        function handleRawFileUpload(event) {
+            const file = event.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const textarea = document.getElementById('raw-input-text');
+                if (textarea) {
+                    textarea.value = String(reader.result || '');
+                    previewRawInput();
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function applyRawInputData() {
+            const text = document.getElementById('raw-input-text')?.value || '';
+            const replace = Boolean(document.getElementById('raw-replace-existing')?.checked);
+            const records = parseRawInputRecords(text);
+            if (records.length === 0) {
+                if (typeof showToast === 'function') showToast('No valid records found in raw input.', 'error');
+                return;
+            }
+            applications = replace ? records : [...records, ...applications];
+            closeRawInputModal();
+            saveAndRefresh();
+            if (typeof showToast === 'function') {
+                showToast(`Loaded ${records.length} application(s) from raw input!`, 'success');
+            }
+        }
+
+        async function generateAiDraftForCustomProblem() {
             const section = document.getElementById('custom-dsa-section').value;
             const diff = document.getElementById('custom-dsa-diff').value;
             const focus = document.getElementById('ai-prompt-idea').value.trim();
+            const keyInput = document.getElementById('gemini-api-key-input');
+            const apiKey = (keyInput?.value || localStorage.getItem('careerstack_gemini_key') || '').trim();
+
+            if (apiKey) {
+                localStorage.setItem('careerstack_gemini_key', apiKey);
+                try {
+                    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+                    const systemPrompt = "Create one DSA coding problem in strict JSON with keys: title, desc, sample, starter, referenceSol, tests (array of {args, expected}). Keep starter and referenceSol as runnable JavaScript with function solve(...).";
+                    const userPrompt = `Section: ${section}, Difficulty: ${diff}, Focus: ${focus || 'interview standard'}.`;
+
+                    let response = null;
+                    let delay = 1000;
+                    for (let attempt = 0; attempt < 3; attempt++) {
+                        response = await fetch(endpoint, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                contents: [{ parts: [{ text: userPrompt }] }],
+                                systemInstruction: { parts: [{ text: systemPrompt }] },
+                                generationConfig: { responseMimeType: 'application/json' }
+                            })
+                        });
+                        if (response.status !== 429 && response.status < 500) break;
+                        await new Promise(r => setTimeout(r, delay));
+                        delay *= 2;
+                    }
+
+                    if (response && response.ok) {
+                        const result = await response.json();
+                        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                        const draft = JSON.parse(rawText);
+                        if (draft && draft.title && draft.desc && Array.isArray(draft.tests)) {
+                            document.getElementById('custom-dsa-title').value = draft.title;
+                            document.getElementById('custom-dsa-desc').value = draft.desc;
+                            document.getElementById('custom-dsa-sample').value = draft.sample || '';
+                            document.getElementById('custom-dsa-starter').value = draft.starter || 'function solve(input) {\n  \n}';
+                            document.getElementById('custom-dsa-ref').value = draft.referenceSol || draft.starter || '';
+                            document.getElementById('custom-dsa-tests').value = JSON.stringify(draft.tests, null, 2);
+                            showToast('Gemini AI draft generated!', 'success');
+                            return;
+                        }
+                    }
+                } catch (err) {
+                    console.warn('Gemini draft fallback to local template:', err);
+                }
+            }
 
             const aiTemplates = {
                 'Arrays & Hashing': {
@@ -2622,321 +2901,397 @@
             badge.textContent = app.status;
             badge.className = `px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${getStatusBadgeClass(app.status)}`;
 
+            const companyProfiles = {
+                google: {
+                    label: 'Google',
+                    focus: 'Google Focus: Graphs, Trees, Dynamic Programming & Clean Complexity Analysis',
+                    rounds: ['OA: Graph/DP/Prefix', 'DSA 1: Trees & BFS/DFS', 'DSA 2: DP & System Design']
+                },
+                microsoft: {
+                    label: 'Microsoft',
+                    focus: 'Microsoft Focus: Arrays, Trees, Graphs, OOP & CS Fundamentals',
+                    rounds: ['OA: Arrays & Strings', 'Tech 1: Trees & Linked Lists', 'Tech 2: Graphs & LLD/OOP']
+                },
+                apple: {
+                    label: 'Apple',
+                    focus: 'Apple Focus: Data Structures, Memory/Performance & Crisp Engineering Craft',
+                    rounds: ['Screen: Core DS & Edge Cases', 'Coding: Caching & Concurrency', 'Design: API & Architecture']
+                },
+                amazon: {
+                    label: 'Amazon',
+                    focus: 'Amazon Focus: Trees, Graphs, Sliding Window & Leadership Principles',
+                    rounds: ['OA: Greedy & Arrays', 'Loop 1: Graphs & DP', 'Loop 2: Bar Raiser & LP']
+                }
+            };
+
             const jdBox = document.getElementById('arena-jd-analysis');
+            const companyKey = (app.company || '').toLowerCase();
+            const matchedKey = Object.keys(companyProfiles).find(k => companyKey.includes(k)) || 'google';
+            const activeProfile = companyProfiles[matchedKey];
+
             jdBox.innerHTML = `
                 <div class="flex flex-wrap gap-2">
-                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">Round 1: Online Assessment (Arrays, Sliding Window, Hashing)</span>
-                    <span class="px-2.5 py-1 rounded-lg bg-violet-50 text-violet-700 text-xs font-bold">Round 2: Core DSA &amp; Graphs / DP</span>
-                    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Round 3: System Design &amp; Behavioral</span>
+                    ${activeProfile.rounds.map((r, i) => {
+                        const cls = i === 0 ? 'bg-indigo-50 text-indigo-700' : i === 1 ? 'bg-violet-50 text-violet-700' : 'bg-emerald-50 text-emerald-700';
+                        return `<span class="px-2.5 py-1 rounded-lg ${cls} text-xs font-bold">${escapeHtml(r)}</span>`;
+                    }).join('')}
                 </div>
-                <p class="text-xs text-slate-600"><strong>Logged Focus / Notes:</strong> ${escapeHtml(app.notes || 'Standard SWE intern loop emphasizing optimal O(n) / O(n log n) data structures and clean edge-case handling.')}</p>
+                <p class="text-xs font-semibold text-indigo-700 mt-1">${escapeHtml(activeProfile.focus)}</p>
+                <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(app.notes || 'Tip: Add JD keywords in Edit Application to personalize your sheet.')}</p>
             `;
 
-            const ytSearch = document.getElementById('arena-yt-search-link');
-            if (ytSearch) {
-                ytSearch.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(app.company + ' software engineering intern interview experience')}`;
-            }
-
-            const videoGrid = document.getElementById('arena-video-grid');
-            videoGrid.innerHTML = CURATED_PREP_VIDEOS.map(v => `
-                <div class="rounded-2xl border border-slate-200/80 overflow-hidden bg-slate-50 flex flex-col">
-                    <div class="aspect-video bg-slate-900">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/${v.videoId}" title="${escapeHtml(v.title)}" frameborder="0" allowfullscreen loading="lazy"></iframe>
-                    </div>
-                    <div class="p-3.5">
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700">${escapeHtml(v.tag)}</span>
-                        <h4 class="text-xs font-bold text-slate-900 mt-1.5">${escapeHtml(v.title)}</h4>
-                    </div>
-                </div>
-            `).join('');
-
-            const allProblems = getAllDsaProblems();
-            const solvedCount = allProblems.filter(p => solvedSheetIds.includes(p.id)).length;
-            document.getElementById('arena-sheet-progress').textContent = `${solvedCount} / ${allProblems.length} Solved`;
-
-            const sheetBody = document.getElementById('arena-sheet-body');
-            sheetBody.innerHTML = allProblems.map(prob => {
-                const isDone = solvedSheetIds.includes(prob.id);
-                const diffCls = prob.difficulty === 'hard'
-                    ? 'bg-rose-50 text-rose-700 border-rose-200'
-                    : prob.difficulty === 'medium'
-                        ? 'bg-amber-50 text-amber-700 border-amber-200'
-                        : 'bg-emerald-50 text-emerald-700 border-emerald-200';
-                return `
-                    <tr class="hover:bg-slate-50/75">
-                        <td class="py-3 px-5">
-                            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleSheetProblem('${prob.id}')" class="w-4 h-4 rounded accent-indigo-600 cursor-pointer">
-                        </td>
-                        <td class="py-3 px-5 font-bold text-slate-900 ${isDone ? 'line-through opacity-60' : ''}">
-                            ${escapeHtml(prob.title)}
-                        </td>
-                        <td class="py-3 px-5 text-xs text-slate-500">${escapeHtml(prob.topic)}</td>
-                        <td class="py-3 px-5">
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border ${diffCls}">${escapeHtml(prob.difficulty)}</span>
-                        </td>
-                        <td class="py-3 px-5 text-right">
-                            <button type="button" onclick="launchSheetProblemInSandbox('${prob.id}')"
-                                class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
-                                Solve In-App
+            const tagsEl = document.getElementById('arena-company-tags');
+            if (tagsEl) {
+                tagsEl.innerHTML = `
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Company Tags:</span>
+                    ${Object.entries(companyProfiles).map(([key, prof]) => {
+                        const isSelected = key === matchedKey;
+                        return `
+                            <button type="button" onclick="applyCompanyFocusTag('${app.id}', '${prof.label}')"
+                                class="px-3 py-1 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                                    isSelected
+                                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                                        : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-400 hover:text-indigo-600'
+                                }">
+                                <i class="fa-solid fa-building mr-1"></i>${prof.label}
                             </button>
-                        </td>
-                    </tr>
+                        `;
+                    }).join('')}
                 `;
-            }).join('');
-        }
-
-        function toggleSheetProblem(qId) {
-            if (solvedSheetIds.includes(qId)) {
-                solvedSheetIds = solvedSheetIds.filter(x => x !== qId);
-            } else {
-                solvedSheetIds.push(qId);
             }
-            saveToStorage();
-            renderMomentumStrip();
-            const app = applications.find(a => a.id === activeArenaAppId);
-            if (app) renderArenaPrepHub(app);
         }
 
-        function launchSheetProblemInSandbox(probId) {
-            const prob = getAllDsaProblems().find(p => p.id === probId);
-            if (!prob) return;
-            switchArenaSubtab('dsa');
-            loadProblemIntoDsaEditor(prob);
+        function applyCompanyFocusTag(appId, companyLabel) {
+            const app = applications.find(a => a.id === appId);
+            if (!app) return;
+            app.company = companyLabel;
+            saveAndRefresh();
+            renderArenaPrepHub(app);
+            showToast(`Switched Arena focus to ${companyLabel}`, 'success');
         }
 
         // =========================================================================
-        // ADAPTIVE DSA CODING SANDBOX & TEST RUNNER
+        // TOAST NOTIFICATION & SHARED UI HELPERS
         // =========================================================================
-        function initAdaptiveDsaSession() {
-            const all = getAllDsaProblems();
-            const first = all.find(p => p.difficulty === 'easy-mid') || all[0];
-            dsaCodingSession = {
-                tier: 'easy-mid',
-                score: 0,
-                solved: 0,
-                attempted: 0,
-                coveredSections: new Set([first.section]),
-                seenIds: new Set([first.id]),
-                currentProblem: first,
-                seconds: 0
+        let toastTimerHandle = null;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            if (iconEl) {
+                if (type === 'error') {
+                    iconEl.className = 'fa-solid fa-circle-exclamation text-rose-400';
+                } else if (type === 'info') {
+                    iconEl.className = 'fa-solid fa-circle-info text-indigo-400';
+                } else {
+                    iconEl.className = 'fa-solid fa-circle-check text-emerald-400';
+                }
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimerHandle);
+            toastTimerHandle = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3200);
+        }
+        window.showToast = showToast;
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+        window.escapeHtml = escapeHtml;
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '—';
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return String(dateStr);
+            return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        window.formatDate = formatDate;
+
+        // =========================================================================
+        // MOMENTUM STRIP, EXPORT/IMPORT, MODALS & INITIALIZATION
+        // =========================================================================
+        function renderMomentumStrip() {
+            const streakEl = document.getElementById('momentum-streak-days');
+            const dsaEl = document.getElementById('momentum-dsa-solved');
+            const heatmapEl = document.getElementById('momentum-heatmap');
+            const breakdownEl = document.getElementById('momentum-breakdown');
+
+            if (dsaEl) dsaEl.textContent = `${solvedSheetIds.length} Problem${solvedSheetIds.length === 1 ? '' : 's'}`;
+
+            const countsByDay = {};
+            applications.forEach(a => {
+                if (a.dateApplied) countsByDay[a.dateApplied] = (countsByDay[a.dateApplied] || 0) + 1;
+                (a.events || []).forEach(e => {
+                    if (e.date) countsByDay[e.date] = (countsByDay[e.date] || 0) + 1;
+                });
+            });
+
+            const today = new Date();
+            let activeDays = 0;
+            const cells = [];
+            for (let i = 13; i >= 0; i--) {
+                const d = new Date(today);
+                d.setDate(today.getDate() - i);
+                const key = d.toISOString().split('T')[0];
+                const c = countsByDay[key] || 0;
+                if (c > 0) activeDays++;
+                const bg = c === 0 ? 'bg-slate-100 border-slate-200' : c === 1 ? 'bg-indigo-300 border-indigo-300' : c === 2 ? 'bg-indigo-500 border-indigo-500' : 'bg-emerald-500 border-emerald-500';
+                cells.push(`<div title="${key}: ${c} activity" class="h-6 rounded-md border ${bg}"></div>`);
+            }
+            if (streakEl) streakEl.textContent = `${activeDays} Day${activeDays === 1 ? '' : 's'}`;
+            if (heatmapEl) heatmapEl.innerHTML = cells.join('');
+
+            if (breakdownEl) {
+                const total = applications.length || 1;
+                const stages = [
+                    { label: 'Applied', count: applications.filter(a => a.status === 'Applied').length, bar: 'bg-blue-500' },
+                    { label: 'Interviewing', count: applications.filter(a => a.status === 'Interviewing').length, bar: 'bg-amber-500' },
+                    { label: 'Selected', count: applications.filter(a => a.status === 'Selected').length, bar: 'bg-emerald-500' },
+                    { label: 'Rejected', count: applications.filter(a => a.status === 'Rejected').length, bar: 'bg-rose-500' }
+                ];
+                breakdownEl.innerHTML = stages.map(s => `
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-20 text-slate-600 font-semibold">${s.label}</span>
+                        <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full ${s.bar}" style="width:${Math.round((s.count / total) * 100)}%"></div>
+                        </div>
+                        <span class="w-6 text-right font-bold text-slate-700">${s.count}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function exportData() {
+            const payload = { applications, solvedSheetIds, customDsaProblems, exportedAt: new Date().toISOString() };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `careerstack-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup exported as JSON!', 'success');
+        }
+
+        function importData(event) {
+            const file = event.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || '{}'));
+                    if (Array.isArray(parsed)) {
+                        applications = parsed.map(normalizeApplication);
+                    } else if (Array.isArray(parsed.applications)) {
+                        applications = parsed.applications.map(normalizeApplication);
+                        if (Array.isArray(parsed.solvedSheetIds)) solvedSheetIds = parsed.solvedSheetIds;
+                        if (Array.isArray(parsed.customDsaProblems)) customDsaProblems = parsed.customDsaProblems;
+                    } else {
+                        throw new Error('Invalid backup format.');
+                    }
+                    saveAndRefresh();
+                    showToast('Data imported successfully!', 'success');
+                } catch (err) {
+                    showToast('Import failed: ' + err.message, 'error');
+                }
             };
-            if (dsaTimerHandle) clearInterval(dsaTimerHandle);
-            dsaTimerHandle = setInterval(() => {
-                if (!dsaCodingSession) return;
-                dsaCodingSession.seconds++;
-                const timerEl = document.getElementById('dsa-stat-timer');
-                if (timerEl) timerEl.textContent = `${dsaCodingSession.seconds}s`;
-            }, 1000);
-            loadProblemIntoDsaEditor(first);
+            reader.readAsText(file);
+        }
+
+        function openTimelineModal(id) {
+            const app = applications.find(a => a.id === id);
+            if (!app) return;
+            document.getElementById('timeline-title').textContent = `${app.company} — ${app.role}`;
+            const events = Array.isArray(app.events) ? app.events : [];
+            document.getElementById('timeline-content').innerHTML = events.length
+                ? `<div class="space-y-3">${events.map(ev => `
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-slate-900">${escapeHtml(ev.type)}</div>
+                            ${ev.note ? `<div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(ev.note)}</div>` : ''}
+                        </div>
+                        <span class="text-[11px] font-semibold text-slate-400">${formatDate(ev.date)}</span>
+                    </div>`).join('')}</div>`
+                : `<p class="text-xs text-slate-500">No events logged yet.</p>`;
+            document.getElementById('timeline-modal').classList.remove('hidden');
+        }
+        function closeTimelineModal() {
+            document.getElementById('timeline-modal')?.classList.add('hidden');
+        }
+
+        function openPrepModal(id) {
+            const app = applications.find(a => a.id === id);
+            if (!app) return;
+            window.currentPrepAppId = app.id;
+            document.getElementById('prep-title').textContent = `${app.company} — Prep Resources`;
+            document.getElementById('prep-subtitle').textContent = `${app.role} • Quick links & company focus`;
+            document.getElementById('prep-content').innerHTML = `
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        ${CURATED_PREP_VIDEOS.map(v => `
+                            <a href="https://www.youtube.com/watch?v=${v.videoId}" target="_blank" rel="noopener noreferrer"
+                                class="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-indigo-400 transition-all block">
+                                <div class="text-[10px] font-bold uppercase text-rose-600 mb-1"><i class="fa-brands fa-youtube mr-1"></i>${escapeHtml(v.tag)}</div>
+                                <div class="text-xs font-bold text-slate-900">${escapeHtml(v.title)}</div>
+                            </a>
+                        `).join('')}
+                    </div>
+                    <p class="text-xs text-slate-500">${escapeHtml(app.notes || 'Add JD keywords in Edit Application to tailor your prep further.')}</p>
+                </div>`;
+            document.getElementById('prep-modal').classList.remove('hidden');
+        }
+        function closePrepModal() {
+            document.getElementById('prep-modal')?.classList.add('hidden');
+        }
+
+        let customProblemMode = 'prewritten';
+        function openCustomDsaModal() {
+            document.getElementById('custom-dsa-form')?.reset();
+            setCustomProblemMode('prewritten');
+            applyPrewrittenDefaults();
+            document.getElementById('custom-dsa-modal')?.classList.remove('hidden');
+        }
+        function closeCustomDsaModal() {
+            document.getElementById('custom-dsa-modal')?.classList.add('hidden');
+        }
+        function setCustomProblemMode(mode) {
+            customProblemMode = mode === 'ai' ? 'ai' : 'prewritten';
+            document.getElementById('custom-ai-helper')?.classList.toggle('hidden', customProblemMode !== 'ai');
+        }
+        function applyPrewrittenDefaults() {
+            const s = document.getElementById('custom-dsa-starter');
+            const r = document.getElementById('custom-dsa-ref');
+            const t = document.getElementById('custom-dsa-tests');
+            if (s && !s.value) s.value = 'function solve(nums, target) {\n  // Write your solution here\n  \n}';
+            if (r && !r.value) r.value = 'function solve(nums, target) {\n  const map = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i];\n    if (map.has(need)) return [map.get(need), i];\n    map.set(nums[i], i);\n  }\n  return [];\n}';
+            if (t && !t.value) t.value = JSON.stringify([{ args: [[2, 7, 11, 15], 9], expected: [0, 1] }], null, 2);
+        }
+
+        function triggerBiometricUnlock() {
+            showToast('Biometric passkey unlock requires HTTPS + deployed domain setup.', 'info');
+        }
+
+        function initAdaptiveDsaSession() {
+            dsaCodingSession = { current: BASE_DSA_BANK[0], score: 0, solved: 0, attempted: 0 };
+            loadProblemIntoDsaEditor(BASE_DSA_BANK[0]);
         }
 
         function loadProblemIntoDsaEditor(prob) {
-            if (!dsaCodingSession) {
-                dsaCodingSession = {
-                    tier: prob.difficulty || 'easy-mid',
-                    score: 0,
-                    solved: 0,
-                    attempted: 0,
-                    coveredSections: new Set(),
-                    seenIds: new Set(),
-                    currentProblem: prob,
-                    seconds: 0
-                };
-            }
-            dsaCodingSession.currentProblem = prob;
-            dsaCodingSession.coveredSections.add(prob.section);
-            dsaCodingSession.seenIds.add(prob.id);
-            dsaCodingSession.seconds = 0;
-
+            if (!prob) return;
             document.getElementById('dsa-q-title').textContent = prob.title;
-            document.getElementById('dsa-q-badge').textContent = prob.difficulty.toUpperCase();
-            document.getElementById('dsa-q-topic').textContent = `Section: ${prob.section}`;
+            document.getElementById('dsa-q-badge').textContent = (prob.difficulty || 'easy-mid').toUpperCase();
+            document.getElementById('dsa-q-topic').textContent = `Section: ${prob.section || prob.topic}`;
             document.getElementById('dsa-q-desc').textContent = prob.desc;
             document.getElementById('dsa-q-sample').textContent = prob.sample;
-            document.getElementById('dsa-code-editor').value = prob.starter;
-            document.getElementById('dsa-run-output').innerHTML = `Implement <code class="font-mono text-indigo-600 font-semibold">solve(...)</code> above and click <strong>Run, Review &amp; Next Adaptive Question</strong>.`;
-            updateDsaTelemetry();
-        }
-
-        function updateDsaTelemetry() {
-            if (!dsaCodingSession) return;
-            document.getElementById('dsa-stat-tier').textContent = dsaCodingSession.tier.toUpperCase();
-            document.getElementById('dsa-stat-score').textContent = `${dsaCodingSession.score} pts`;
-            document.getElementById('dsa-stat-solved').textContent = `${dsaCodingSession.solved} / ${dsaCodingSession.attempted}`;
-            document.getElementById('dsa-stat-sections').textContent = `${dsaCodingSession.coveredSections.size} / ${EXAM_SECTIONS.length}`;
-
-            const pillsEl = document.getElementById('dsa-section-pills');
-            if (pillsEl) {
-                pillsEl.innerHTML = EXAM_SECTIONS.map(sec => {
-                    const active = dsaCodingSession.currentProblem?.section === sec;
-                    const covered = dsaCodingSession.coveredSections.has(sec);
-                    const cls = active
-                        ? 'bg-indigo-600 text-white border-indigo-600'
-                        : covered
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                            : 'bg-slate-50 text-slate-600 border-slate-200';
-                    return `<button type="button" onclick="selectDsaSection('${sec}')" class="px-3 py-1 rounded-full text-[11px] font-bold border ${cls} cursor-pointer">${escapeHtml(sec)}</button>`;
-                }).join('');
-            }
-
-            const weakBar = document.getElementById('dsa-weak-spot-bar');
-            if (weakBar) {
-                const uncovered = EXAM_SECTIONS.filter(s => !dsaCodingSession.coveredSections.has(s));
-                weakBar.innerHTML = `
-                    <span class="text-slate-500"><strong>Uncovered Sections:</strong> ${uncovered.length ? escapeHtml(uncovered.join(', ')) : 'All 6 core sections covered!'}</span>
-                    <span class="text-indigo-600 font-bold">Adaptive Engine Ready</span>
-                `;
-            }
-        }
-
-        function selectDsaSection(sec) {
-            const match = getAllDsaProblems().find(p => p.section === sec);
-            if (match) loadProblemIntoDsaEditor(match);
+            document.getElementById('dsa-code-editor').value = prob.starter || '';
+            dsaCodingSession = dsaCodingSession || { score: 0, solved: 0, attempted: 0 };
+            dsaCodingSession.current = prob;
         }
 
         function fillDsaReferenceHint() {
-            if (!dsaCodingSession?.currentProblem) return;
-            document.getElementById('dsa-code-editor').value = dsaCodingSession.currentProblem.referenceSol;
-            showToast('Reference solution loaded into editor', 'success');
+            if (dsaCodingSession?.current?.referenceSol) {
+                document.getElementById('dsa-code-editor').value = dsaCodingSession.current.referenceSol;
+                showToast('Reference solution filled into editor.', 'info');
+            }
         }
 
         function resetDsaStarterCode() {
-            if (!dsaCodingSession?.currentProblem) return;
-            document.getElementById('dsa-code-editor').value = dsaCodingSession.currentProblem.starter;
-        }
-
-        function generateAiAdaptiveProblem() {
-            if (!dsaCodingSession) initAdaptiveDsaSession();
-            const all = getAllDsaProblems();
-            const pool = all.filter(p => !dsaCodingSession.seenIds.has(p.id));
-            const candidates = pool.length ? pool : all;
-            const tierMatch = candidates.find(p => p.difficulty === dsaCodingSession.tier) || candidates[0];
-            loadProblemIntoDsaEditor(tierMatch);
-            showToast(`Loaded adaptive problem: ${tierMatch.title}`, 'success');
+            if (dsaCodingSession?.current?.starter) {
+                document.getElementById('dsa-code-editor').value = dsaCodingSession.current.starter;
+            }
         }
 
         function runAdaptiveDsaSubmission() {
-            if (!dsaCodingSession?.currentProblem) initAdaptiveDsaSession();
-            const prob = dsaCodingSession.currentProblem;
-            const userCode = document.getElementById('dsa-code-editor').value;
+            const code = document.getElementById('dsa-code-editor')?.value || '';
             const outEl = document.getElementById('dsa-run-output');
+            const prob = dsaCodingSession?.current;
+            if (!prob || !outEl) return;
 
-            dsaCodingSession.attempted++;
-            let passedCount = 0;
-            const logs = [];
+            dsaCodingSession.attempted = (dsaCodingSession.attempted || 0) + 1;
+            let passed = 0;
+            const total = (prob.tests || []).length;
+            let errorMsg = '';
 
             try {
-                const factory = new Function(`${userCode}; return typeof solve === 'function' ? solve : null;`);
-                const userFn = factory();
-                if (typeof userFn !== 'function') {
-                    throw new Error('Could not find function solve(...) in your code.');
+                const userFn = new Function(`${code}\nreturn typeof ${prob.fnName || 'solve'} === 'function' ? ${prob.fnName || 'solve'} : null;`)();
+                if (typeof userFn !== 'function') throw new Error('Define function solve(...) in your code.');
+                for (const tc of (prob.tests || [])) {
+                    const actual = userFn(...JSON.parse(JSON.stringify(tc.args || [])));
+                    if (JSON.stringify(actual) === JSON.stringify(tc.expected)) passed++;
                 }
-
-                prob.tests.forEach((tc, i) => {
-                    const clonedArgs = JSON.parse(JSON.stringify(tc.args));
-                    const actual = userFn(...clonedArgs);
-                    const ok = JSON.stringify(actual) === JSON.stringify(tc.expected);
-                    if (ok) passedCount++;
-                    logs.push(`Test ${i + 1}: ${ok ? 'PASS' : 'FAIL'} | Expected ${JSON.stringify(tc.expected)}, Got ${JSON.stringify(actual)}`);
-                });
             } catch (err) {
-                outEl.innerHTML = `<div class="text-rose-600 font-bold"><i class="fa-solid fa-circle-xmark mr-1"></i> Runtime / Syntax Error: ${escapeHtml(err.message)}</div>`;
-                updateDsaTelemetry();
-                return;
+                errorMsg = err.message || String(err);
             }
 
-            const allPassed = passedCount === prob.tests.length;
-            if (allPassed) {
-                dsaCodingSession.solved++;
-                const pts = prob.difficulty === 'hard' ? 30 : prob.difficulty === 'medium' ? 20 : 10;
-                dsaCodingSession.score += pts;
-                if (dsaCodingSession.tier === 'easy-mid') dsaCodingSession.tier = 'medium';
-                else if (dsaCodingSession.tier === 'medium') dsaCodingSession.tier = 'hard';
-
-                if (!solvedSheetIds.includes(prob.id)) {
-                    solvedSheetIds.push(prob.id);
-                }
-                outEl.innerHTML = `
-                    <div class="text-emerald-700 font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i> All ${passedCount}/${prob.tests.length} Tests Passed! (+${pts} pts • Tier &rarr; ${dsaCodingSession.tier.toUpperCase()})</div>
-                    <pre class="font-mono text-xs text-slate-700 whitespace-pre-wrap">${escapeHtml(logs.join('\n'))}</pre>
-                `;
+            if (!errorMsg && passed === total && total > 0) {
+                dsaCodingSession.solved = (dsaCodingSession.solved || 0) + 1;
+                dsaCodingSession.score = (dsaCodingSession.score || 0) + 15;
+                if (!solvedSheetIds.includes(prob.id)) solvedSheetIds.push(prob.id);
                 saveToStorage();
-                updateDsaTelemetry();
-                renderMomentumStrip();
-                setTimeout(() => {
-                    generateAiAdaptiveProblem();
-                }, 1400);
+                outEl.innerHTML = `<span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Passed ${passed}/${total} test cases! (+15 pts)</span>`;
+                showToast(`All ${total} test cases passed!`, 'success');
             } else {
-                if (dsaCodingSession.tier === 'hard') dsaCodingSession.tier = 'medium';
-                else if (dsaCodingSession.tier === 'medium') dsaCodingSession.tier = 'easy-mid';
-                outEl.innerHTML = `
-                    <div class="text-amber-700 font-bold mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Passed ${passedCount}/${prob.tests.length} Tests. Review edge cases below:</div>
-                    <pre class="font-mono text-xs text-slate-700 whitespace-pre-wrap">${escapeHtml(logs.join('\n'))}</pre>
-                `;
-                updateDsaTelemetry();
+                outEl.innerHTML = `<span class="text-rose-600 font-bold"><i class="fa-solid fa-circle-xmark mr-1"></i>${errorMsg ? escapeHtml(errorMsg) : `Passed ${passed}/${total} test cases. Check edge cases and try again.`}</span>`;
             }
+
+            const solvedEl = document.getElementById('dsa-stat-solved');
+            const scoreEl = document.getElementById('dsa-stat-score');
+            if (solvedEl) solvedEl.textContent = `${dsaCodingSession.solved || 0} / ${dsaCodingSession.attempted || 0}`;
+            if (scoreEl) scoreEl.textContent = `${dsaCodingSession.score || 0} pts`;
+        }
+
+        function generateAiAdaptiveProblem() {
+            const all = getAllDsaProblems();
+            const curId = dsaCodingSession?.current?.id;
+            const curIdx = all.findIndex(p => p.id === curId);
+            const nextProb = all[(curIdx + 1) % all.length] || all[0];
+            loadProblemIntoDsaEditor(nextProb);
+            const outEl = document.getElementById('dsa-run-output');
+            if (outEl) outEl.textContent = 'New adaptive problem loaded. Implement solve(...) and run tests.';
+            showToast(`Loaded: ${nextProb.title}`, 'info');
         }
 
         function saveAdaptiveRoundToApp() {
-            if (!dsaCodingSession) return;
             const app = applications.find(a => a.id === activeArenaAppId);
-            if (!app) {
-                showToast('Select an application first to save progress.', 'error');
+            if (!app || !dsaCodingSession) {
+                showToast('Select an application first to save progress.', 'info');
                 return;
             }
             app.dsaResult = {
-                score: dsaCodingSession.score,
-                solved: dsaCodingSession.solved,
-                maxDiff: dsaCodingSession.tier
+                score: dsaCodingSession.score || 0,
+                solved: dsaCodingSession.solved || 0,
+                maxDiff: dsaCodingSession.current?.difficulty || 'easy-mid'
             };
             saveAndRefresh();
-            showToast(`Saved ${dsaCodingSession.score} pts to ${app.company}!`, 'success');
+            showToast(`Saved DSA progress (${app.dsaResult.score} pts) to ${app.company}!`, 'success');
         }
-
-        // =========================================================================
-        // PREP MODAL & ADAPTIVE CONCEPT QUIZ ENGINE
-        // =========================================================================
-        function openPrepModal(appId) {
-            const app = applications.find(a => a.id === appId);
-            if (!app) return;
-            window.currentPrepAppId = appId;
-            document.getElementById('prep-title').textContent = `${app.company} — ${app.role}`;
-            document.getElementById('prep-content').innerHTML = `
-                <div class="space-y-4">
-                    <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200/80">
-                        <div class="text-xs font-extrabold text-indigo-700 uppercase">Recommended 3-Step Prep Plan</div>
-                        <ul class="list-disc pl-5 text-xs text-slate-700 space-y-1.5 mt-2">
-                            <li><strong>Step 1 (Patterns):</strong> Review Arrays/Hashing, Sliding Window, and Binary Search problems in the Prep Hub.</li>
-                            <li><strong>Step 2 (Live Coding):</strong> Launch the Adaptive DSA Coding Judge to validate time &amp; space complexity on automated test cases.</li>
-                            <li><strong>Step 3 (Concept Check):</strong> Run the 8-question Adaptive DSA Check (MCQ, Explain, and Code Signals).</li>
-                        </ul>
-                    </div>
-                </div>
-            `;
-            document.getElementById('prep-modal').classList.remove('hidden');
-        }
-
-        function closePrepModal() {
-            document.getElementById('prep-modal').classList.add('hidden');
-        }
-
-        let quizState = { mode: 'mcq', level: 1, score: 0, count: 0, currentQ: null };
 
         function startAdaptiveQuiz(appId) {
-            closePrepModal();
             const app = applications.find(a => a.id === appId);
-            document.getElementById('quiz-title').textContent = app ? `${app.company} — Adaptive DSA Check` : 'Adaptive DSA Skill Check';
-            quizState = { mode: 'mcq', level: 1, score: 0, count: 0, currentQ: null };
-            document.getElementById('adaptive-quiz-modal').classList.remove('hidden');
+            const titleEl = document.getElementById('quiz-title');
+            if (titleEl) titleEl.textContent = app ? `${app.company} — Concept & Complexity Check` : 'Skill Check';
             setAdaptiveMode('mcq');
+            document.getElementById('adaptive-quiz-modal')?.classList.remove('hidden');
         }
 
         function closeAdaptiveQuiz() {
-            document.getElementById('adaptive-quiz-modal').classList.add('hidden');
+            document.getElementById('adaptive-quiz-modal')?.classList.add('hidden');
         }
 
         function setAdaptiveMode(mode) {
-            quizState.mode = mode;
             ['mcq', 'written', 'code'].forEach(m => {
                 const btn = document.getElementById(`quiz-tab-${m}`);
                 if (btn) {
@@ -2945,686 +3300,29 @@
                         : 'flex-1 px-3 py-2 rounded-lg text-slate-500 text-[10px] font-bold cursor-pointer';
                 }
             });
-            renderNextAdaptiveQuestion();
-        }
-
-        function renderNextAdaptiveQuestion() {
-            document.getElementById('quiz-level').textContent = quizLevelNames[quizState.level] || 'Easy';
-            document.getElementById('quiz-score').textContent = String(quizState.score);
-            document.getElementById('quiz-count').textContent = `${quizState.count}/8`;
-
-            const container = document.getElementById('quiz-content');
-            if (quizState.count >= 8) {
-                container.innerHTML = `
-                    <div class="text-center py-6 space-y-3">
-                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto text-2xl"><i class="fa-solid fa-award"></i></div>
-                        <h4 class="text-lg font-extrabold text-slate-900">Assessment Complete!</h4>
-                        <p class="text-xs text-slate-600">You scored <strong>${quizState.score} / 8</strong> and reached <strong>${quizLevelNames[quizState.level]}</strong> difficulty.</p>
-                        <button type="button" onclick="startAdaptiveQuiz(window.currentPrepAppId)" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">Restart Quiz</button>
-                    </div>
-                `;
-                return;
-            }
-
-            const bank = QUIZ_BANK[quizState.mode] || QUIZ_BANK.mcq;
-            const q = bank.find(item => item.level === quizState.level) || bank[0];
-            quizState.currentQ = q;
-
-            if (quizState.mode === 'mcq') {
-                container.innerHTML = `
-                    <div class="space-y-3">
-                        <p class="text-sm font-bold text-slate-900">${escapeHtml(q.prompt)}</p>
-                        <div class="space-y-2">
-                            ${q.options.map((opt, idx) => `
-                                <button type="button" onclick="submitAdaptiveMcq(${idx})"
-                                    class="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 text-xs font-semibold text-slate-800 cursor-pointer">
-                                    ${escapeHtml(opt)}
-                                </button>
-                            `).join('')}
-                        </div>
-                        <div id="quiz-feedback" class="text-xs"></div>
-                    </div>
-                `;
-            } else if (quizState.mode === 'written') {
-                container.innerHTML = `
-                    <div class="space-y-3">
-                        <p class="text-sm font-bold text-slate-900">${escapeHtml(q.prompt)}</p>
-                        <textarea id="written-answer" rows="4" placeholder="Write your explanation..." class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs"></textarea>
-                        <button type="button" onclick="submitAdaptiveWritten()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">Check Explanation</button>
-                        <div id="quiz-feedback" class="text-xs"></div>
-                    </div>
-                `;
+            const content = document.getElementById('quiz-content');
+            const q = (QUIZ_BANK[mode] || [])[0];
+            if (!content || !q) return;
+            if (mode === 'mcq') {
+                content.innerHTML = `<p class="text-sm font-bold text-slate-900 mb-3">${escapeHtml(q.prompt)}</p>` +
+                    `<div class="space-y-2">${q.options.map((opt, idx) =>
+                        `<button type="button" onclick="showToast('${idx === q.answer ? 'Correct! ' : 'Not quite. '}${escapeHtml(q.explain)}', '${idx === q.answer ? 'success' : 'error'}')" class="w-full text-left px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 text-xs font-semibold cursor-pointer">${escapeHtml(opt)}</button>`
+                    ).join('')}</div>`;
             } else {
-                container.innerHTML = `
-                    <div class="space-y-3">
-                        <p class="text-sm font-bold text-slate-900">${escapeHtml(q.prompt)}</p>
-                        <textarea id="code-answer" rows="6" class="w-full p-3 rounded-xl font-mono text-xs">${escapeHtml(q.starter)}</textarea>
-                        <button type="button" onclick="submitAdaptiveCodeSignal()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">Evaluate Code Signal</button>
-                        <div id="quiz-feedback" class="text-xs"></div>
-                    </div>
-                `;
+                content.innerHTML = `<p class="text-sm font-bold text-slate-900 mb-2">${escapeHtml(q.prompt)}</p>` +
+                    `<p class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-3">${escapeHtml(q.model || q.hint || '')}</p>`;
             }
         }
 
-        function submitAdaptiveMcq(chosenIdx) {
-            const q = quizState.currentQ;
-            const correct = chosenIdx === q.answer;
-            quizState.count++;
-            if (correct) {
-                quizState.score++;
-                quizState.level = Math.min(3, quizState.level + 1);
-            } else {
-                quizState.level = Math.max(1, quizState.level - 1);
-            }
-            document.getElementById('quiz-feedback').innerHTML = `
-                <div class="p-3 rounded-xl ${correct ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'} font-semibold">
-                    ${correct ? 'Correct!' : 'Not quite.'} ${escapeHtml(q.explain)}
-                </div>
-            `;
-            setTimeout(renderNextAdaptiveQuestion, 1100);
-        }
-
-        function submitAdaptiveWritten() {
-            const q = quizState.currentQ;
-            const ans = (document.getElementById('written-answer')?.value || '').toLowerCase();
-            const hits = q.keywords.filter(k => ans.includes(k)).length;
-            const passed = hits >= 2;
-            quizState.count++;
-            if (passed) {
-                quizState.score++;
-                quizState.level = Math.min(3, quizState.level + 1);
-            }
-            document.getElementById('quiz-feedback').innerHTML = `
-                <div class="p-3 rounded-xl bg-indigo-50 text-indigo-700">
-                    <strong>Model Answer:</strong> ${escapeHtml(q.model)}
-                </div>
-            `;
-            setTimeout(renderNextAdaptiveQuestion, 1500);
-        }
-
-        function submitAdaptiveCodeSignal() {
-            const q = quizState.currentQ;
-            const ans = (document.getElementById('code-answer')?.value || '').toLowerCase();
-            const hits = q.checks.filter(k => ans.includes(k)).length;
-            const passed = hits >= 2;
-            quizState.count++;
-            if (passed) {
-                quizState.score++;
-                quizState.level = Math.min(3, quizState.level + 1);
-            }
-            document.getElementById('quiz-feedback').innerHTML = `
-                <div class="p-3 rounded-xl bg-emerald-50 text-emerald-700">
-                    <strong>Hint &amp; Complexity:</strong> ${escapeHtml(q.hint)}
-                </div>
-            `;
-            setTimeout(renderNextAdaptiveQuestion, 1500);
-        }
-
-        // =========================================================================
-        // ACTIVITY MOMENTUM STRIP, TIMELINE MODAL & UTILITIES
-        // =========================================================================
-        function renderMomentumStrip() {
-            const heatmapEl = document.getElementById('momentum-heatmap');
-            const breakdownEl = document.getElementById('momentum-breakdown');
-            const streakEl = document.getElementById('momentum-streak-days');
-            const dsaSolvedEl = document.getElementById('momentum-dsa-solved');
-
-            if (dsaSolvedEl) {
-                const totalProbs = getAllDsaProblems().length;
-                dsaSolvedEl.textContent = `${solvedSheetIds.length} / ${totalProbs} Solved`;
-            }
-
-            const dateCounts = {};
-            applications.forEach(app => {
-                if (app.dateApplied) {
-                    dateCounts[app.dateApplied] = (dateCounts[app.dateApplied] || 0) + 1;
-                }
-                (app.events || []).forEach(ev => {
-                    if (ev.date) {
-                        dateCounts[ev.date] = (dateCounts[ev.date] || 0) + 1;
-                    }
-                });
-            });
-
-            const today = new Date();
-            const days = [];
-            for (let i = 13; i >= 0; i--) {
-                const d = new Date(today);
-                d.setDate(today.getDate() - i);
-                const iso = d.toISOString().split('T')[0];
-                const label = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-                const baseCount = dateCounts[iso] || 0;
-                const count = (i === 0 && solvedSheetIds.length > 0) ? baseCount + solvedSheetIds.length : baseCount;
-                days.push({ iso, label, count });
-            }
-
-            let streak = 0;
-            for (let idx = days.length - 1; idx >= 0; idx--) {
-                if (days[idx].count > 0) streak++;
-                else break;
-            }
-            if (streakEl) streakEl.textContent = `${streak} Day${streak === 1 ? '' : 's'}`;
-
-            if (heatmapEl) {
-                heatmapEl.innerHTML = days.map(day => {
-                    let cls = 'bg-slate-100 border-slate-200 text-slate-400';
-                    if (day.count >= 3) cls = 'bg-emerald-500 border-emerald-600 text-white';
-                    else if (day.count === 2) cls = 'bg-indigo-500 border-indigo-600 text-white';
-                    else if (day.count === 1) cls = 'bg-indigo-300 border-indigo-400 text-slate-900';
-                    return `
-                        <div title="${escapeHtml(day.label)}: ${day.count} activity point(s)"
-                            class="h-10 rounded-lg border ${cls} flex flex-col items-center justify-center text-[9px] font-bold select-none">
-                            <span>${day.label.split(' ')[1] || day.label}</span>
-                            <span>${day.count || '·'}</span>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            if (breakdownEl) {
-                const typeMap = {};
-                applications.forEach(a => {
-                    const t = a.type || 'Full-Time Intern';
-                    typeMap[t] = (typeMap[t] || 0) + 1;
-                });
-                const entries = Object.entries(typeMap);
-                const total = applications.length || 1;
-                breakdownEl.innerHTML = entries.length ? entries.map(([label, cnt]) => {
-                    const pct = Math.round((cnt / total) * 100);
-                    return `
-                        <div class="space-y-1">
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="font-semibold text-slate-700">${escapeHtml(label)}</span>
-                                <span class="text-slate-500 font-bold">${cnt} (${pct}%)</span>
-                            </div>
-                            <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                                <div class="h-full bg-indigo-500" style="width:${pct}%"></div>
-                            </div>
-                        </div>
-                    `;
-                }).join('') : `<div class="text-xs text-slate-400 py-3">Add applications to see role &amp; track mix.</div>`;
-            }
-        }
-
-        function openTimelineModal(appId) {
-            const app = applications.find(a => a.id === appId);
-            if (!app) return;
-            document.getElementById('timeline-title').textContent = `${app.company} — ${app.role}`;
-            const events = Array.isArray(app.events) ? app.events : [];
-            document.getElementById('timeline-content').innerHTML = `
-                <div class="space-y-4">
-                    <div class="space-y-2.5">
-                        ${events.map(ev => `
-                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
-                                <div>
-                                    <div class="text-xs font-bold text-slate-900">${escapeHtml(ev.type)}</div>
-                                    ${ev.note ? `<div class="text-xs text-slate-500 mt-0.5">${escapeHtml(ev.note)}</div>` : ''}
-                                </div>
-                                <span class="text-[11px] font-semibold text-slate-400 shrink-0">${formatDate(ev.date)}</span>
-                            </div>
-                        `).join('')}
-                    </div>
-                    <form onsubmit="addTimelineEvent(event, '${app.id}')" class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-2">
-                        <input type="text" id="new-timeline-type" required placeholder="Milestone (e.g. Technical Round 1)"
-                            class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
-                        <input type="text" id="new-timeline-note" placeholder="Optional note..."
-                            class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
-                        <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shrink-0">
-                            Add Event
-                        </button>
-                    </form>
-                </div>
-            `;
-            document.getElementById('timeline-modal').classList.remove('hidden');
-        }
-
-        function closeTimelineModal() {
-            document.getElementById('timeline-modal').classList.add('hidden');
-        }
-
-        function addTimelineEvent(event, appId) {
-            event.preventDefault();
-            const app = applications.find(a => a.id === appId);
-            if (!app) return;
-            const typeVal = document.getElementById('new-timeline-type').value.trim();
-            const noteVal = document.getElementById('new-timeline-note').value.trim();
-            if (!typeVal) return;
-            app.events = app.events || [];
-            app.events.push({
-                type: typeVal,
-                date: new Date().toISOString().split('T')[0],
-                note: noteVal
-            });
-            saveAndRefresh();
-            openTimelineModal(appId);
-            showToast('Timeline milestone added!', 'success');
-        }
-
-        function exportData() {
-            const payload = JSON.stringify({ applications, solvedSheetIds, customDsaProblems }, null, 2);
-            const blob = new Blob([payload], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `careerstack-backup-${new Date().toISOString().split('T')[0]}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Exported CareerStack JSON backup!', 'success');
-        }
-
-        function importData(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const parsed = JSON.parse(String(reader.result || '{}'));
-                    if (Array.isArray(parsed)) {
-                        applications = parsed.map(normalizeApplication);
-                    } else {
-                        if (Array.isArray(parsed.applications)) applications = parsed.applications.map(normalizeApplication);
-                        if (Array.isArray(parsed.solvedSheetIds)) solvedSheetIds = parsed.solvedSheetIds;
-                        if (Array.isArray(parsed.customDsaProblems)) customDsaProblems = parsed.customDsaProblems;
-                    }
-                    saveAndRefresh();
-                    showToast('Imported CareerStack data!', 'success');
-                } catch (err) {
-                    showToast('Failed to import JSON: ' + err.message, 'error');
-                }
-            };
-            reader.readAsText(file);
-            event.target.value = '';
-        }
-
-        function formatDate(dateStr) {
-            if (!dateStr) return '—';
-            const d = new Date(dateStr + (dateStr.length === 10 ? 'T00:00:00' : ''));
-            if (Number.isNaN(d.getTime())) return String(dateStr);
-            return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-        }
-
-        function escapeHtml(str) {
-            return String(str ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        let toastTimer = null;
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toast');
-            const icon = document.getElementById('toast-icon');
-            const msg = document.getElementById('toast-message');
-            if (!toast || !msg) return;
-            msg.textContent = message;
-            if (icon) {
-                icon.className = type === 'error'
-                    ? 'fa-solid fa-circle-exclamation text-rose-400'
-                    : 'fa-solid fa-circle-check text-emerald-400';
-            }
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        }
-
-        // Initial Boot
-        window.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', () => {
             applyTheme(currentTheme);
             setPipelineLayout(pipelineLayout);
+            updateStats();
+            updateIntelligence();
+            renderMomentumStrip();
             updateEmailStatusBanner();
-            if (applications.length === 0) {
-                applications = [
-                    {
-                        id: 'app_test_1',
-                        company: 'Google',
-                        role: 'Software Engineering Intern',
-                        location: 'Bengaluru, IN (Hybrid)',
-                        type: 'Full-Time Intern',
-                        dateApplied: '2026-12-01',
-                        status: 'Interviewing',
-                        stipend: '₹1,10,000 / mo',
-                        notes: 'Cleared OA. Preparing Graphs, Trees, and Dynamic Programming.',
-                        priority: 3,
-                        nextAction: 'Prepare for interview',
-                        actionDue: '2026-12-26',
-                        events: [{ type: 'Application Submitted', date: '2026-12-01', note: '' }, { type: 'Status changed to Interviewing', date: '2026-12-10', note: 'DSA Round 1 scheduled' }]
-                    },
-                    {
-                        id: 'app_test_2',
-                        company: 'Stripe',
-                        role: 'Backend Engineering Intern',
-                        location: 'Remote',
-                        type: 'Full-Time Intern',
-                        dateApplied: '2026-12-05',
-                        status: 'Selected',
-                        stipend: '$60 / hr',
-                        notes: 'Offer letter received! Review before deadline.',
-                        priority: 3,
-                        nextAction: '',
-                        actionDue: '',
-                        events: [{ type: 'Application Submitted', date: '2026-12-05', note: '' }, { type: 'Status changed to Selected', date: '2026-12-18', note: 'Offer extended' }]
-                    },
-                    {
-                        id: 'app_test_3',
-                        company: 'Atlassian',
-                        role: 'SWE Intern',
-                        location: 'Bengaluru, IN',
-                        type: 'Full-Time Intern',
-                        dateApplied: '2026-12-12',
-                        status: 'Applied',
-                        stipend: '₹90,000 / mo',
-                        notes: 'Applied via careers portal with referral.',
-                        priority: 3,
-                        nextAction: 'Check application status',
-                        actionDue: '2026-12-28',
-                        events: [{ type: 'Application Submitted', date: '2026-12-12', note: 'Referral submitted' }]
-                    },
-                    {
-                        id: 'app_test_4',
-                        company: 'Razorpay',
-                        role: 'Frontend Intern',
-                        location: 'Remote / Bengaluru',
-                        type: 'Part-Time Intern',
-                        dateApplied: '2026-12-14',
-                        status: 'Applied',
-                        stipend: '₹65,000 / mo',
-                        notes: 'Reviewing React, JavaScript closures, and UI performance.',
-                        priority: 2,
-                        nextAction: 'Follow up with recruiter',
-                        actionDue: '2026-12-29',
-                        events: [{ type: 'Application Submitted', date: '2026-12-14', note: '' }]
-                    }
-                ];
-            }
-            saveAndRefresh();
-            runReminderCheck(false);
+            syncArenaSelector();
         });
-
-        // =========================================================================
-        // ACCOUNT, BIOMETRICS (WEBAUTHN) & MONETIZATION HELPERS
-        // =========================================================================
-        function openAuthModal() {
-            document.getElementById('auth-modal').classList.remove('hidden');
-        }
-        function closeAuthModal() {
-            document.getElementById('auth-modal').classList.add('hidden');
-        }
-        function openMonetizeInfo() {
-            document.getElementById('monetize-modal').classList.remove('hidden');
-        }
-        function closeMonetizeInfo() {
-            document.getElementById('monetize-modal').classList.add('hidden');
-        }
-
-        async function triggerBiometricUnlock() {
-            try {
-                if (!window.PublicKeyCredential) {
-                    showToast('Biometrics (WebAuthn) is not supported on this browser/device.', 'error');
-                    return;
-                }
-                const available = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
-                if (!available) {
-                    showToast('No platform biometric sensor (Touch ID / Face ID / Fingerprint) detected.', 'error');
-                    return;
-                }
-                const challenge = new Uint8Array(32);
-                crypto.getRandomValues(challenge);
-                const userIdBytes = new Uint8Array(16);
-                crypto.getRandomValues(userIdBytes);
-                await navigator.credentials.create({
-                    publicKey: {
-                        challenge,
-                        rp: { name: 'CareerStack' },
-                        user: {
-                            id: userIdBytes,
-                            name: document.getElementById('auth-email').value.trim() || 'careerstack-user',
-                            displayName: 'CareerStack User'
-                        },
-                        pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
-                        authenticatorSelection: { userVerification: 'required' },
-                        timeout: 60000
-                    }
-                });
-                showToast('Biometric passkey verified & enabled on this device!', 'success');
-            } catch (err) {
-                showToast('Biometric check cancelled or unavailable: ' + err.message, 'error');
-            }
-        }
-
-        window.handleUserIdSignIn = () => showToast('Cloud authentication initializes automatically when hosted.', 'success');
-        window.handleUserIdSignUp = () => showToast('Cloud account creation ready.', 'success');
-        window.syncToCloudNow = () => showToast('Cloud sync requested.', 'success');
-
-        // Standalone Local Account Store (works immediately on GitHub Pages without external Firebase config)
-        const LOCAL_ACCOUNTS_KEY = 'careerstack_local_accounts_v1';
-        const LOCAL_SESSION_KEY = 'careerstack_active_user_v1';
-
-        function getLocalAccounts() {
-            try { return JSON.parse(localStorage.getItem(LOCAL_ACCOUNTS_KEY)) || {}; }
-            catch { return {}; }
-        }
-        function saveLocalAccounts(accounts) {
-            localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(accounts));
-        }
-        function updateLocalAuthUi(email, statusText) {
-            const idEl = document.getElementById('display-user-id');
-            const statusEl = document.getElementById('cloud-sync-status');
-            const labelEl = document.getElementById('auth-header-label');
-            const signOutBtn = document.getElementById('auth-signout-btn');
-            if (idEl) idEl.textContent = email || 'Guest (not signed in)';
-            if (statusEl) statusEl.textContent = statusText || (email ? 'Account active & synced' : 'Sign in or create an account');
-            if (labelEl) labelEl.textContent = email ? email.split('@')[0].slice(0, 12) : 'Account & Sync';
-            if (signOutBtn) signOutBtn.classList.toggle('hidden', !email);
-        }
-
-        function saveCurrentUserStateToAccount(email) {
-            if (!email) return;
-            const accounts = getLocalAccounts();
-            if (!accounts[email]) return;
-            accounts[email].data = {
-                applications,
-                solvedSheetIds,
-                customDsaProblems,
-                updatedAt: new Date().toISOString()
-            };
-            saveLocalAccounts(accounts);
-        }
-
-        function loadUserStateFromAccount(email) {
-            const accounts = getLocalAccounts();
-            const saved = accounts[email]?.data;
-            if (!saved) return;
-            if (Array.isArray(saved.applications)) applications = saved.applications;
-            if (Array.isArray(saved.solvedSheetIds)) solvedSheetIds = saved.solvedSheetIds;
-            if (Array.isArray(saved.customDsaProblems)) customDsaProblems = saved.customDsaProblems;
-            saveAndRefresh();
-        }
-
-        window.handleUserIdSignUp = () => {
-            const email = document.getElementById('auth-email').value.trim().toLowerCase();
-            const pass = document.getElementById('auth-password').value;
-            if (!email || !pass) return showToast('Enter both User ID/Email and password.', 'error');
-            if (pass.length < 4) return showToast('Password must be at least 4 characters.', 'error');
-            const accounts = getLocalAccounts();
-            if (accounts[email]) return showToast('Account already exists! Click Sign In instead.', 'error');
-            accounts[email] = {
-                password: btoa(unescape(encodeURIComponent(pass))),
-                createdAt: new Date().toISOString(),
-                data: { applications, solvedSheetIds, customDsaProblems, updatedAt: new Date().toISOString() }
-            };
-            saveLocalAccounts(accounts);
-            localStorage.setItem(LOCAL_SESSION_KEY, email);
-            updateLocalAuthUi(email, 'Account created & data synced');
-            showToast(`Welcome! Account created for ${email}`, 'success');
-        };
-
-        window.handleUserIdSignIn = () => {
-            const email = document.getElementById('auth-email').value.trim().toLowerCase();
-            const pass = document.getElementById('auth-password').value;
-            if (!email || !pass) return showToast('Enter both User ID/Email and password.', 'error');
-            const accounts = getLocalAccounts();
-            const acct = accounts[email];
-            if (!acct) return showToast('No account found with that User ID. Click Create Account first.', 'error');
-            if (acct.password !== btoa(unescape(encodeURIComponent(pass)))) {
-                return showToast('Incorrect password. Please try again.', 'error');
-            }
-            localStorage.setItem(LOCAL_SESSION_KEY, email);
-            loadUserStateFromAccount(email);
-            updateLocalAuthUi(email, 'Signed in & synced');
-            showToast(`Signed in as ${email}`, 'success');
-        };
-
-        window.handleUserSignOut = () => {
-            localStorage.removeItem(LOCAL_SESSION_KEY);
-            updateLocalAuthUi('', 'Signed out');
-            showToast('Signed out successfully', 'success');
-        };
-
-        window.syncToCloudNow = () => {
-            const activeEmail = localStorage.getItem(LOCAL_SESSION_KEY);
-            if (!activeEmail) {
-                showToast('Please sign in or create an account first.', 'error');
-                return;
-            }
-            saveCurrentUserStateToAccount(activeEmail);
-            updateLocalAuthUi(activeEmail, 'Synced just now');
-            showToast('All data synced to your account!', 'success');
-        };
-
-        // Restore active local session on page load
-        const restoredUser = localStorage.getItem(LOCAL_SESSION_KEY);
-        if (restoredUser) {
-            updateLocalAuthUi(restoredUser, 'Connected & synced');
-        } else {
-            updateLocalAuthUi('', 'Sign in or create an account to save your data');
-        }
-    </script>
-
-    <!-- Cloud Sync Module (Firestore + Auth) -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'careerstack-default';
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-
-        async function initCloud() {
-            if (typeof __firebase_config === 'undefined') {
-                const s = document.getElementById('cloud-sync-status');
-                if (s) s.textContent = 'Local preview mode (host to enable live cloud sync)';
-                return;
-            }
-            const firebaseConfig = JSON.parse(__firebase_config);
-            const app = initializeApp(firebaseConfig);
-            db = getFirestore(app);
-            auth = getAuth(app);
-
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                }
-            } catch (err) {
-                console.error('Auth error:', err);
-                return;
-            }
-
-            if (!currentUser) return;
-            updateAuthUi();
-            await pullFromCloud();
-
-            window.syncToCloudNow = pushToCloud;
-            window.handleUserIdSignIn = async () => {
-                const email = document.getElementById('auth-email').value.trim();
-                const pass = document.getElementById('auth-password').value;
-                if (!email || !pass) return showToast('Enter both User ID/Email and password.', 'error');
-                try {
-                    const cred = await signInWithEmailAndPassword(auth, email, pass);
-                    currentUser = cred.user;
-                    updateAuthUi();
-                    await pullFromCloud();
-                    showToast('Signed in and synced from cloud!', 'success');
-                } catch (e) {
-                    showToast(e.message, 'error');
-                }
-            };
-            window.handleUserIdSignUp = async () => {
-                const email = document.getElementById('auth-email').value.trim();
-                const pass = document.getElementById('auth-password').value;
-                if (!email || !pass) return showToast('Enter both User ID/Email and password.', 'error');
-                try {
-                    const cred = await createUserWithEmailAndPassword(auth, email, pass);
-                    currentUser = cred.user;
-                    updateAuthUi();
-                    await pushToCloud();
-                    showToast('Account created & data backed up to cloud!', 'success');
-                } catch (e) {
-                    showToast(e.message, 'error');
-                }
-            };
-        }
-
-        function updateAuthUi() {
-            if (!currentUser) return;
-            const idEl = document.getElementById('display-user-id');
-            const statusEl = document.getElementById('cloud-sync-status');
-            const labelEl = document.getElementById('auth-header-label');
-            if (idEl) idEl.textContent = currentUser.uid;
-            if (statusEl) statusEl.textContent = 'Connected & Cloud Synced';
-            if (labelEl) labelEl.textContent = 'Synced';
-        }
-
-        async function pullFromCloud() {
-            if (!currentUser || !db) return;
-            try {
-                const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'careerstack', 'state');
-                const snap = await getDoc(ref);
-                if (snap.exists()) {
-                    const data = snap.data();
-                    if (Array.isArray(data.applications)) applications = data.applications;
-                    if (Array.isArray(data.solvedSheetIds)) solvedSheetIds = data.solvedSheetIds;
-                    if (Array.isArray(data.customDsaProblems)) customDsaProblems = data.customDsaProblems;
-                    renderDashboardPipeline();
-                    updateStats();
-                    updateIntelligence();
-                    renderMomentumStrip();
-                    syncArenaSelector();
-                } else {
-                    await pushToCloud();
-                }
-            } catch (err) {
-                console.error('Cloud pull error:', err);
-            }
-        }
-
-        async function pushToCloud() {
-            if (!currentUser || !db) return;
-            try {
-                const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'careerstack', 'state');
-                await setDoc(ref, {
-                    applications,
-                    solvedSheetIds,
-                    customDsaProblems,
-                    updatedAt: new Date().toISOString()
-                });
-                const statusEl = document.getElementById('cloud-sync-status');
-                if (statusEl) statusEl.textContent = 'Synced just now';
-            } catch (err) {
-                console.error('Cloud push error:', err);
-            }
-        }
-
-        initCloud();
     </script>
 </body>
 </html>
