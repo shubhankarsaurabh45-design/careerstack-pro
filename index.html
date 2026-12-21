@@ -1300,7 +1300,11 @@
                     </button>
                     <button type="button" onclick="syncToCloudNow()" class="w-full px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-rotate"></i>
-                        <span>Force Cloud Sync Now</span>
+                        <span>Force Sync Now</span>
+                    </button>
+                    <button type="button" id="auth-signout-btn" onclick="handleUserSignOut()" class="hidden w-full px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Sign Out</span>
                     </button>
                 </div>
             </div>
@@ -3394,6 +3398,110 @@
         window.handleUserIdSignIn = () => showToast('Cloud authentication initializes automatically when hosted.', 'success');
         window.handleUserIdSignUp = () => showToast('Cloud account creation ready.', 'success');
         window.syncToCloudNow = () => showToast('Cloud sync requested.', 'success');
+
+        // Standalone Local Account Store (works immediately on GitHub Pages without external Firebase config)
+        const LOCAL_ACCOUNTS_KEY = 'careerstack_local_accounts_v1';
+        const LOCAL_SESSION_KEY = 'careerstack_active_user_v1';
+
+        function getLocalAccounts() {
+            try { return JSON.parse(localStorage.getItem(LOCAL_ACCOUNTS_KEY)) || {}; }
+            catch { return {}; }
+        }
+        function saveLocalAccounts(accounts) {
+            localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(accounts));
+        }
+        function updateLocalAuthUi(email, statusText) {
+            const idEl = document.getElementById('display-user-id');
+            const statusEl = document.getElementById('cloud-sync-status');
+            const labelEl = document.getElementById('auth-header-label');
+            const signOutBtn = document.getElementById('auth-signout-btn');
+            if (idEl) idEl.textContent = email || 'Guest (not signed in)';
+            if (statusEl) statusEl.textContent = statusText || (email ? 'Account active & synced' : 'Sign in or create an account');
+            if (labelEl) labelEl.textContent = email ? email.split('@')[0].slice(0, 12) : 'Account & Sync';
+            if (signOutBtn) signOutBtn.classList.toggle('hidden', !email);
+        }
+
+        function saveCurrentUserStateToAccount(email) {
+            if (!email) return;
+            const accounts = getLocalAccounts();
+            if (!accounts[email]) return;
+            accounts[email].data = {
+                applications,
+                solvedSheetIds,
+                customDsaProblems,
+                updatedAt: new Date().toISOString()
+            };
+            saveLocalAccounts(accounts);
+        }
+
+        function loadUserStateFromAccount(email) {
+            const accounts = getLocalAccounts();
+            const saved = accounts[email]?.data;
+            if (!saved) return;
+            if (Array.isArray(saved.applications)) applications = saved.applications;
+            if (Array.isArray(saved.solvedSheetIds)) solvedSheetIds = saved.solvedSheetIds;
+            if (Array.isArray(saved.customDsaProblems)) customDsaProblems = saved.customDsaProblems;
+            saveAndRefresh();
+        }
+
+        window.handleUserIdSignUp = () => {
+            const email = document.getElementById('auth-email').value.trim().toLowerCase();
+            const pass = document.getElementById('auth-password').value;
+            if (!email || !pass) return showToast('Enter both User ID/Email and password.', 'error');
+            if (pass.length < 4) return showToast('Password must be at least 4 characters.', 'error');
+            const accounts = getLocalAccounts();
+            if (accounts[email]) return showToast('Account already exists! Click Sign In instead.', 'error');
+            accounts[email] = {
+                password: btoa(unescape(encodeURIComponent(pass))),
+                createdAt: new Date().toISOString(),
+                data: { applications, solvedSheetIds, customDsaProblems, updatedAt: new Date().toISOString() }
+            };
+            saveLocalAccounts(accounts);
+            localStorage.setItem(LOCAL_SESSION_KEY, email);
+            updateLocalAuthUi(email, 'Account created & data synced');
+            showToast(`Welcome! Account created for ${email}`, 'success');
+        };
+
+        window.handleUserIdSignIn = () => {
+            const email = document.getElementById('auth-email').value.trim().toLowerCase();
+            const pass = document.getElementById('auth-password').value;
+            if (!email || !pass) return showToast('Enter both User ID/Email and password.', 'error');
+            const accounts = getLocalAccounts();
+            const acct = accounts[email];
+            if (!acct) return showToast('No account found with that User ID. Click Create Account first.', 'error');
+            if (acct.password !== btoa(unescape(encodeURIComponent(pass)))) {
+                return showToast('Incorrect password. Please try again.', 'error');
+            }
+            localStorage.setItem(LOCAL_SESSION_KEY, email);
+            loadUserStateFromAccount(email);
+            updateLocalAuthUi(email, 'Signed in & synced');
+            showToast(`Signed in as ${email}`, 'success');
+        };
+
+        window.handleUserSignOut = () => {
+            localStorage.removeItem(LOCAL_SESSION_KEY);
+            updateLocalAuthUi('', 'Signed out');
+            showToast('Signed out successfully', 'success');
+        };
+
+        window.syncToCloudNow = () => {
+            const activeEmail = localStorage.getItem(LOCAL_SESSION_KEY);
+            if (!activeEmail) {
+                showToast('Please sign in or create an account first.', 'error');
+                return;
+            }
+            saveCurrentUserStateToAccount(activeEmail);
+            updateLocalAuthUi(activeEmail, 'Synced just now');
+            showToast('All data synced to your account!', 'success');
+        };
+
+        // Restore active local session on page load
+        const restoredUser = localStorage.getItem(LOCAL_SESSION_KEY);
+        if (restoredUser) {
+            updateLocalAuthUi(restoredUser, 'Connected & synced');
+        } else {
+            updateLocalAuthUi('', 'Sign in or create an account to save your data');
+        }
     </script>
 
     <!-- Cloud Sync Module (Firestore + Auth) -->
