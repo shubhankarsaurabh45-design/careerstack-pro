@@ -1,185 +1,4 @@
-<!DOCTYPE html>
-<html lang="en" class="h-full">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CareerStack Pro — Internship Tracker, Prep Hub & Adaptive DSA</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0b1020;
-            color: #eef2ff;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-        body:not(.light-mode) header {
-            background-color: #131b31 !important;
-            border-color: #273459 !important;
-        }
-        body:not(.light-mode) .bg-white {
-            background-color: #131b31 !important;
-            color: #eef2ff !important;
-        }
-        body:not(.light-mode) .bg-slate-50,
-        body:not(.light-mode) .bg-slate-50\/75,
-        body:not(.light-mode) .bg-slate-50\/80,
-        body:not(.light-mode) .bg-slate-50\/70,
-        body:not(.light-mode) .bg-slate-50\/50 {
-            background-color: #1a2440 !important;
-        }
-        body:not(.light-mode) .bg-slate-100,
-        body:not(.light-mode) .bg-slate-100\/70 {
-            background-color: #1e294b !important;
-        }
-        body:not(.light-mode) .hover\:bg-slate-50\/75:hover,
-        body:not(.light-mode) .hover\:bg-slate-50\/70:hover,
-        body:not(.light-mode) .hover\:bg-slate-50\/80:hover,
-        body:not(.light-mode) .hover\:bg-slate-100:hover,
-        body:not(.light-mode) .hover\:bg-slate-200:hover {
-            background-color: #233056 !important;
-        }
-        body:not(.light-mode) .border-slate-200,
-        body:not(.light-mode) .border-slate-200\/80,
-        body:not(.light-mode) .border-slate-100,
-        body:not(.light-mode) .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
-            border-color: #273459 !important;
-        }
-        body:not(.light-mode) .text-slate-900,
-        body:not(.light-mode) .text-slate-800 {
-            color: #eef2ff !important;
-        }
-        body:not(.light-mode) .text-slate-700,
-        body:not(.light-mode) .text-slate-600 {
-            color: #cbd5e1 !important;
-        }
-        body:not(.light-mode) .text-slate-500,
-        body:not(.light-mode) .text-slate-400 {
-            color: #9aa7c7 !important;
-        }
-        body:not(.light-mode) input,
-        body:not(.light-mode) select,
-        body:not(.light-mode) textarea {
-            background-color: #1a2440 !important;
-            color: #eef2ff !important;
-            border-color: #273459 !important;
-        }
-        body.light-mode {
-            background-color: #f8fafc !important;
-            color: #0f172a !important;
-        }
-        #dsa-code-editor, #custom-dsa-starter, #custom-dsa-ref, #custom-dsa-tests {
-            background-color: #070b16 !important;
-            color: #6ee7b7 !important;
-            border-color: #273459 !important;
-        }
-        .kanban-col.drag-over {
-            border-color: #6366f1 !important;
-            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35);
-        }
-    </style>
-</head>
-<body class="bg-[#0b1020] text-[#eef2ff] h-full flex flex-col antialiased">
-
-    <!-- Header -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-                <div class="bg-indigo-600 text-white p-2 sm:p-2.5 rounded-xl shadow-sm flex items-center justify-center">
-                    <i class="fa-solid fa-layer-group text-base sm:text-lg"></i>
-                </div>
-                <div>
-                    <h1 class="text-base sm:text-lg font-extrabold bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent leading-tight">CareerStack Pro</h1>
-                    <p class="text-[11px] text-slate-500 hidden sm:block">Precision Tracker, Focus Memory &amp; Adaptive DSA</p>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
-                <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard" class="px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 cursor-pointer flex items-center gap-1.5">
-                    <i class="fa-solid fa-chart-pie"></i><span class="hidden md:inline">Dashboard</span>
-                </button>
-                <button type="button" onclick="switchTab('dsa-arena')" id="nav-dsa-arena" class="px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer flex items-center gap-1.5">
-                    <i class="fa-solid fa-code"></i><span class="hidden md:inline">Prep &amp; DSA</span>
-                </button>
-                <button type="button" onclick="toggleTheme()" class="px-2.5 py-2 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer" title="Toggle Theme">
-                    <i id="theme-toggle-icon" class="fa-solid fa-sun text-amber-400"></i>
-                </button>
-                <button type="button" onclick="openAuthModal()" class="px-2.5 sm:px-3 py-2 rounded-lg text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 cursor-pointer flex items-center gap-1.5">
-                    <i class="fa-solid fa-shield-halved"></i><span id="auth-header-label" class="hidden lg:inline">Sync &amp; Auth</span>
-                </button>
-                <button type="button" onclick="openAppModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer flex items-center gap-1.5">
-                    <i class="fa-solid fa-plus"></i><span class="hidden sm:inline">Add Application</span><span class="sm:hidden">Add</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-7 overflow-y-auto overflow-x-hidden space-y-6">
-
-        <!-- VIEW 1: DASHBOARD -->
-        <div id="view-dashboard" class="space-y-6">
-            <!-- Stats Strip -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 flex items-center justify-between">
-                    <div>
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total</p>
-                        <h3 id="stat-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</h3>
-                    </div>
-                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></div>
-                </div>
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 flex items-center justify-between">
-                    <div>
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-500">Active / OA</p>
-                        <h3 id="stat-active" class="text-2xl font-extrabold text-slate-900 mt-1">0</h3>
-                    </div>
-                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-bolt"></i></div>
-                </div>
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 flex items-center justify-between">
-                    <div>
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-500">Interviews</p>
-                        <h3 id="stat-interviews" class="text-2xl font-extrabold text-slate-900 mt-1">0</h3>
-                    </div>
-                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-comments"></i></div>
-                </div>
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 flex items-center justify-between">
-                    <div>
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-500">Offers</p>
-                        <h3 id="stat-offers" class="text-2xl font-extrabold text-slate-900 mt-1">0</h3>
-                    </div>
-                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-award"></i></div>
-                </div>
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 flex items-center justify-between col-span-2 sm:col-span-1">
-                    <div>
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-rose-500">Rejected</p>
-                        <h3 id="stat-rejected" class="text-2xl font-extrabold text-slate-900 mt-1">0</h3>
-                    </div>
-                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-circle-xmark"></i></div>
-                </div>
-            </div>
-
-            <!-- Controls Bar -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
-                <div class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
-                    <div class="relative w-full sm:w-64">
-                        <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400 text-xs"></i>
-                        <input type="text" id="search-input" oninput="renderDashboardPipeline()" placeholder="Search company or role..." class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-                    </div>
-                    <select id="filter-status" onchange="renderDashboardPipeline()" class="w-full sm:w-auto px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium">
-                        <option value="ALL">All Statuses</option>
-                        <option value="Applied">Applied</option>
-                        <option value="OA">OA</option>
-                        <option value="Interview">Interview</option>
-                        <option value="Offer">Offer</option>
-                        <option value="Rejected">Rejected</option>
-                    </select>
-                    <div class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl gap-1">
-                        <button type="button" id="btn-view-table" onclick="setPipelineLayout('table')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 cursor-pointer"><i class="fa-solid fa-table mr-1"></i>Table</button>
-                        <button type="button" id="btn-view-board" onclick="setPipelineLayout('board')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 cursor-pointer"><i class="fa-solid fa-columns mr-1"></i>Kanban</button>
-                    </div>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 justify-end">
+<!-- ... existing code ... -->
                     <button type="button" onclick="openRawInputModal()" class="px-3 py-2 text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-xl cursor-pointer"><i class="fa-solid fa-file-import mr-1"></i>Raw Input</button>
                     <button type="button" onclick="exportData()" class="px-3 py-2 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer"><i class="fa-solid fa-download mr-1"></i>Export</button>
                     <label class="px-3 py-2 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">
@@ -190,365 +9,56 @@
                 </div>
             </div>
 
+            <!-- Email & Reminder Center (from index 1_3) -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2 text-emerald-600"><i class="fa-solid fa-envelope-circle-check"></i><p class="text-[10px] font-bold uppercase tracking-wider">Email &amp; Reminder Center</p></div>
+                    <h3 class="text-sm font-bold text-slate-900 mt-0.5">Stay informed about interviews &amp; follow-ups</h3>
+                    <div id="email-status-card" class="text-xs text-slate-500 mt-1">Email reminders are not configured yet.</div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="openEmailSettings()" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold hover:bg-emerald-100 cursor-pointer"><i class="fa-solid fa-gear mr-1"></i>Email Settings</button>
+                    <button type="button" onclick="runReminderCheck(true)" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 cursor-pointer"><i class="fa-solid fa-paper-plane mr-1"></i>Check Reminders</button>
+                    <button type="button" onclick="openQuickLinkModal()" class="px-3 py-1.5 rounded-xl bg-violet-50 text-violet-700 text-xs font-bold hover:bg-violet-100 cursor-pointer"><i class="fa-solid fa-link mr-1"></i>Add by Link</button>
+                </div>
+            </div>
+
+            <!-- Application Intelligence (from index 1_3) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">Application Health</p>
+                            <h3 id="health-title" class="text-sm font-bold text-slate-900 mt-0.5">Ready to launch</h3>
+                        </div>
+                        <i class="fa-solid fa-heart-pulse text-indigo-500"></i>
+                    </div>
+                    <p id="health-summary" class="text-xs text-slate-500 mt-2">Add applications to unlock pipeline diagnostics.</p>
+                </div>
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-violet-600">Next Actions</p>
+                            <h3 class="text-sm font-bold text-slate-900 mt-0.5">Priority Queue</h3>
+                        </div>
+                        <i class="fa-solid fa-list-check text-violet-500"></i>
+                    </div>
+                    <div id="next-actions-list" class="mt-2 space-y-1.5 text-xs text-slate-500"></div>
+                </div>
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Application Funnel</p>
+                            <h3 class="text-sm font-bold text-slate-900 mt-0.5">Conversion Mix</h3>
+                        </div>
+                        <i class="fa-solid fa-chart-simple text-emerald-500"></i>
+                    </div>
+                    <div id="funnel-content" class="mt-2 space-y-1.5 text-xs text-slate-500"></div>
+                </div>
+            </div>
+
             <!-- 28-Day Momentum Heatmap -->
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-600"><i class="fa-solid fa-fire-flame-curved mr-1"></i>Activity &amp; Analytics Momentum</p>
-                        <h3 class="text-base font-bold text-slate-900 mt-0.5">28-Day Streak Heatmap</h3>
-                    </div>
-                    <div class="flex items-center gap-2 text-xs font-bold">
-                        <span id="momentum-streak-days" class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">0 Days Active</span>
-                        <span id="momentum-dsa-solved" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">0 DSA Solved</span>
-                    </div>
-                </div>
-                <div id="momentum-heatmap" class="grid grid-cols-7 md:grid-cols-[repeat(14,minmax(0,1fr))] gap-1.5"></div>
-            </div>
-
-            <!-- Applications Table (Desktop) + Cards (Mobile) -->
-            <div id="pipeline-table-wrapper" class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-                <div class="hidden md:block overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                                <th class="py-3.5 px-5">Company &amp; Role</th>
-                                <th class="py-3.5 px-5">Date</th>
-                                <th class="py-3.5 px-5">Status</th>
-                                <th class="py-3.5 px-5">Reflection</th>
-                                <th class="py-3.5 px-5 text-right">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="application-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
-                    </table>
-                </div>
-                <div id="application-mobile-cards" class="md:hidden p-3 space-y-3"></div>
-                <div id="empty-state" class="hidden py-14 px-4 text-center">
-                    <div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl"><i class="fa-solid fa-folder-open"></i></div>
-                    <h3 class="text-base font-bold text-slate-900">No applications yet</h3>
-                    <p class="text-xs text-slate-500 mt-1">Add an application, paste raw text, or click Load Sample.</p>
-                </div>
-            </div>
-
-            <!-- Kanban Board (Desktop) -->
-            <div id="pipeline-board-wrapper" class="hidden grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4"></div>
-        </div>
-
-        <!-- VIEW 2: PREP & ADAPTIVE DSA HUB -->
-        <div id="view-dsa-arena" class="hidden space-y-6">
-            <!-- Arena Top Bar -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-50 text-indigo-700 border border-indigo-200">Precision Prep Engine</span>
-                        <span id="arena-seed-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-100 text-slate-600">Seed: #0000</span>
-                    </div>
-                    <h2 id="arena-title" class="text-xl font-extrabold text-slate-900 mt-1">Target Company Prep &amp; Adaptive DSA</h2>
-                    <p id="arena-subtitle" class="text-xs text-slate-500 mt-0.5">Company-specific patterns + Focus Memory + per-user adaptive scaling.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <select id="arena-app-selector" onchange="selectArenaApp(this.value)" class="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold"></select>
-                    <button type="button" onclick="openCustomDsaModal()" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-plus mr-1"></i>Custom Problem</button>
-                </div>
-            </div>
-
-            <!-- Persistent Focus Memory Strip -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-rose-600"><i class="fa-solid fa-brain mr-1"></i>Persistent Focus Memory (careerstack_topic_memory)</p>
-                        <h3 class="text-sm font-bold text-slate-900">Weak Topics Prioritized Across Sessions</h3>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <select id="pin-topic-select" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
-                            <option value="Arrays">Arrays</option>
-                            <option value="Strings">Strings</option>
-                            <option value="Hash Map">Hash Map</option>
-                            <option value="Sliding Window">Sliding Window</option>
-                            <option value="Two Pointers">Two Pointers</option>
-                            <option value="Binary Search">Binary Search</option>
-                            <option value="Stack">Stack</option>
-                            <option value="Trees">Trees</option>
-                            <option value="Graphs">Graphs</option>
-                            <option value="Dynamic Programming">Dynamic Programming</option>
-                        </select>
-                        <button type="button" onclick="pinWeakTopicFromSelect()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">
-                            <i class="fa-solid fa-thumbtack mr-1"></i>Pin Weak Topic
-                        </button>
-                    </div>
-                </div>
-                <div id="weak-topic-memory-bar" class="flex flex-wrap gap-2"></div>
-            </div>
-
-            <!-- Subtabs -->
-            <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200/80">
-                <button type="button" id="subtab-prep-btn" onclick="switchArenaSubtab('prep')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white cursor-pointer"><i class="fa-solid fa-graduation-cap mr-1.5"></i>1. Company YouTube &amp; DSA Sheet</button>
-                <button type="button" id="subtab-dsa-btn" onclick="switchArenaSubtab('dsa')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-terminal mr-1.5"></i>2. Adaptive Coding Sandbox</button>
-                <button type="button" id="subtab-quiz-btn" onclick="switchArenaSubtab('quiz')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-circle-question mr-1.5"></i>3. Concept Quiz</button>
-            </div>
-
-            <!-- SUBTAB 1: PREP HUB -->
-            <div id="arena-subtab-prep" class="space-y-6">
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><i class="fa-brands fa-youtube text-rose-600 text-lg"></i>Personalized Interview &amp; Weak-Topic Videos</h3>
-                            <p id="arena-video-context" class="text-xs text-slate-500 mt-0.5">Tailored to target company and weak DSA topics.</p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="openCustomYtModal()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold cursor-pointer"><i class="fa-solid fa-plus mr-1"></i>+ Add My YT Link</button>
-                            <a id="arena-yt-search-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold"><i class="fa-solid fa-magnifying-glass mr-1"></i>More YT</a>
-                        </div>
-                    </div>
-                    <div id="arena-video-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-                </div>
-
-                <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-                    <div class="p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-base font-bold text-slate-900">Company &amp; Focus-Prioritized DSA Sheet</h3>
-                            <p class="text-xs text-slate-500">Order adapts per-user seed, company patterns, and Focus Memory.</p>
-                        </div>
-                        <span id="arena-sheet-progress" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">0 / 0 Solved</span>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase text-slate-500">
-                                    <th class="py-3 px-5">Done</th>
-                                    <th class="py-3 px-5">Problem</th>
-                                    <th class="py-3 px-5">Topic</th>
-                                    <th class="py-3 px-5">Difficulty</th>
-                                    <th class="py-3 px-5 text-right">Sandbox</th>
-                                </tr>
-                            </thead>
-                            <tbody id="arena-sheet-body" class="divide-y divide-slate-100 text-sm"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SUBTAB 2: ADAPTIVE SANDBOX -->
-            <div id="arena-subtab-dsa" class="hidden space-y-5">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div class="bg-white border border-slate-200/80 rounded-2xl p-4">
-                        <div class="text-[11px] font-bold uppercase text-slate-400">Adaptive Tier</div>
-                        <div id="dsa-stat-tier" class="text-lg font-extrabold text-emerald-600 mt-0.5">EASY</div>
-                    </div>
-                    <div class="bg-white border border-slate-200/80 rounded-2xl p-4">
-                        <div class="text-[11px] font-bold uppercase text-slate-400">Score / XP</div>
-                        <div id="dsa-stat-score" class="text-lg font-extrabold text-slate-900 mt-0.5">0 pts</div>
-                    </div>
-                    <div class="bg-white border border-slate-200/80 rounded-2xl p-4">
-                        <div class="text-[11px] font-bold uppercase text-slate-400">Solved / Attempts</div>
-                        <div id="dsa-stat-solved" class="text-lg font-extrabold text-indigo-600 mt-0.5">0 / 0</div>
-                    </div>
-                    <div class="bg-white border border-slate-200/80 rounded-2xl p-4">
-                        <div class="text-[11px] font-bold uppercase text-slate-400">Active Topic</div>
-                        <div id="dsa-stat-topic" class="text-sm font-extrabold text-violet-600 mt-1 truncate">Arrays</div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <div class="lg:col-span-5 bg-white border border-slate-200/80 rounded-2xl p-5 flex flex-col justify-between space-y-4">
-                        <div>
-                            <div class="flex items-start justify-between gap-2">
-                                <h3 id="dsa-q-title" class="text-lg font-extrabold text-slate-900">Two Sum</h3>
-                                <span id="dsa-q-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">EASY</span>
-                            </div>
-                            <div id="dsa-q-topic" class="text-xs font-semibold text-indigo-600 mt-1 mb-3">Topic: Arrays</div>
-                            <p id="dsa-q-desc" class="text-sm text-slate-600 leading-relaxed mb-3"></p>
-                            <pre id="dsa-q-sample" class="bg-slate-950 text-slate-100 rounded-xl p-3 font-mono text-xs overflow-x-auto whitespace-pre-wrap"></pre>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
-                            <button type="button" onclick="fillDsaReferenceHint()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>Auto-Fill Reference</button>
-                            <button type="button" onclick="pickNextAdaptiveProblem()" class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-forward mr-1"></i>Next Adaptive</button>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7 bg-white border border-slate-200/80 rounded-2xl p-5 flex flex-col space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">JavaScript Sandbox (<code>solve(...)</code>)</span>
-                            <button type="button" onclick="resetDsaStarterCode()" class="text-xs font-bold text-slate-500 hover:text-indigo-600 cursor-pointer">Reset Starter</button>
-                        </div>
-                        <textarea id="dsa-code-editor" spellcheck="false" class="w-full min-h-[250px] font-mono text-xs sm:text-sm p-4 rounded-xl border leading-relaxed"></textarea>
-                        <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="runAdaptiveDsaSubmission()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold cursor-pointer"><i class="fa-solid fa-play mr-1.5"></i>Run Tests &amp; Adapt</button>
-                        </div>
-                        <div id="dsa-run-output" class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs sm:text-sm text-slate-600">Run tests to verify your solution and update Focus Memory.</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SUBTAB 3: CONCEPT QUIZ -->
-            <div id="arena-subtab-quiz" class="hidden bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 space-y-4">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h3 class="text-base font-bold text-slate-900">Concept &amp; Complexity Check</h3>
-                        <p id="quiz-progress-text" class="text-xs text-slate-500">Question 1 of 4</p>
-                    </div>
-                    <button type="button" onclick="resetConceptQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Restart Quiz</button>
-                </div>
-                <div id="concept-quiz-container" class="space-y-3"></div>
-            </div>
-        </div>
-    </main>
-
-    <!-- Add / Edit Application Modal -->
-    <div id="app-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-                <h3 id="app-modal-title" class="text-base font-extrabold text-slate-900">Add Application</h3>
-                <button type="button" onclick="closeAppModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form id="application-form" onsubmit="handleAppFormSubmit(event)" class="p-6 space-y-3.5">
-                <input type="hidden" id="form-id">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Company *</label>
-                        <input type="text" id="form-company" required placeholder="Google, Stripe..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Role *</label>
-                        <input type="text" id="form-role" required placeholder="SWE Intern..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Status *</label>
-                        <select id="form-status" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold">
-                            <option value="Applied">Applied</option>
-                            <option value="OA">OA</option>
-                            <option value="Interview">Interview</option>
-                            <option value="Offer">Offer</option>
-                            <option value="Rejected">Rejected</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Date *</label>
-                        <input type="date" id="form-date" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Job Link</label>
-                    <input type="url" id="form-url" placeholder="https://..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Notes / JD Keywords</label>
-                    <textarea id="form-notes" rows="3" placeholder="Trees, Graphs, DP, recruiter notes..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm resize-none"></textarea>
-                </div>
-                <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
-                    <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Cancel</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">Save</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Raw Input Parser Modal -->
-    <div id="raw-input-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-                <div>
-                    <h3 class="text-base font-extrabold text-slate-900">Raw Input Parser</h3>
-                    <p class="text-xs text-slate-500">Paste job emails or lines (e.g. <code>Google | SWE Intern | OA</code>)</p>
-                </div>
-                <button type="button" onclick="closeRawInputModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="p-6 space-y-3">
-                <textarea id="raw-input-text" rows="6" placeholder="Amazon - SDE Intern - Interview&#10;Stripe | Backend Intern | Applied" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs"></textarea>
-                <div class="flex justify-end gap-2">
-                    <button type="button" onclick="closeRawInputModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Cancel</button>
-                    <button type="button" onclick="parseAndImportRawInput()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Extract &amp; Add</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Rejection Feedback & AI Gap-Analysis Modal -->
-    <div id="rejection-modal" class="fixed inset-0 z-[70] bg-slate-900/70 backdrop-blur-xs hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-                <div>
-                    <p class="text-[10px] font-bold uppercase tracking-wider text-rose-600">Optional Post-Mortem</p>
-                    <h3 id="rejection-modal-title" class="text-base font-extrabold text-slate-900">Rejection Feedback &amp; AI Gap Analysis</h3>
-                </div>
-                <button type="button" onclick="ignoreRejectionModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer" title="Ignore / Skip"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="p-6 space-y-4">
-                <input type="hidden" id="rejection-app-id">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">What do you think went wrong?</label>
-                    <textarea id="rejection-user-reason" rows="3" placeholder="e.g. Struggled on DP state transition, ran out of time on graphs, missed edge cases..." class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm resize-none"></textarea>
-                </div>
-                <div id="rejection-ai-output" class="hidden rounded-2xl bg-indigo-50/70 border border-indigo-200 p-4 space-y-2 text-xs">
-                    <div class="font-extrabold text-indigo-700 flex items-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles"></i>AI View vs. Your View</div>
-                    <div id="rejection-ai-body" class="text-slate-700 leading-relaxed"></div>
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                    <button type="button" onclick="ignoreRejectionModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Ignore / Skip</button>
-                    <button type="button" onclick="saveAndAnalyzeRejection()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-microscope mr-1"></i>Save &amp; Analyze</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Company Dossier Modal -->
-    <div id="dossier-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-                <h3 id="dossier-title" class="text-base font-extrabold text-slate-900">Company Dossier</h3>
-                <button type="button" onclick="closeDossierModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div id="dossier-body" class="p-6 space-y-4 text-xs sm:text-sm"></div>
-        </div>
-    </div>
-
-    <!-- Custom DSA Problem Modal -->
-    <div id="custom-dsa-modal" class="fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-                <h3 class="text-base font-extrabold text-slate-900">Custom Problem Studio</h3>
-                <button type="button" onclick="closeCustomDsaModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form onsubmit="saveCustomDsaProblem(event)" class="p-6 space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Topic</label>
-                        <select id="custom-dsa-topic" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
-                            <option value="Arrays">Arrays</option>
-                            <option value="Hash Map">Hash Map</option>
-                            <option value="Sliding Window">Sliding Window</option>
-                            <option value="Binary Search">Binary Search</option>
-                            <option value="Graphs">Graphs</option>
-                            <option value="Dynamic Programming">Dynamic Programming</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Difficulty</label>
-                        <select id="custom-dsa-diff" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
-                            <option value="easy">Easy</option>
-                            <option value="medium">Medium</option>
-                            <option value="hard">Hard</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                    <input type="text" id="custom-dsa-title" required placeholder="Problem title..." class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-                    <button type="button" onclick="fillAiSmartDraft()" class="px-3 py-2 rounded-xl bg-violet-50 text-violet-700 border border-violet-200 text-xs font-bold cursor-pointer shrink-0"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>AI Draft</button>
-                </div>
-                <textarea id="custom-dsa-desc" rows="2" required placeholder="Problem statement..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
-                <textarea id="custom-dsa-starter" rows="3" class="w-full px-3 py-2 font-mono border rounded-xl text-xs">function solve(nums) {
-  return nums.length;
-}</textarea>
-                <textarea id="custom-dsa-tests" rows="2" class="w-full px-3 py-2 font-mono border rounded-xl text-xs">[{"args":[[1,2,3]],"expected":3}]</textarea>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeCustomDsaModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold cursor-pointer">Cancel</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold cursor-pointer">Save &amp; Load</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
+<!-- ... existing code ... -->
     <!-- Custom YT Link Modal -->
     <div id="custom-yt-modal" class="fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
@@ -568,970 +78,170 @@
         </div>
     </div>
 
-    <!-- Sync, Auth & Settings Modal -->
-    <div id="auth-modal" class="fixed inset-0 z-[65] bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <!-- Quick Add by Job Link Modal (from index 1_3) -->
+    <div id="quick-link-modal" class="fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-                <div>
-                    <h3 class="text-base font-extrabold text-slate-900">Sync, AI Key &amp; Security</h3>
-                    <p class="text-[11px] text-slate-500">LocalStorage works immediately; optional Gemini &amp; Firebase guarded safely.</p>
-                </div>
-                <button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <h3 class="text-base font-extrabold text-slate-900">Quick Add by Job Link</h3>
+                <button type="button" onclick="closeQuickLinkModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="p-6 space-y-4 text-xs">
-                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <span><i class="fa-solid fa-fingerprint mr-1.5"></i><span id="webauthn-status-text">Checking WebAuthn / HTTPS context...</span></span>
-                    </div>
-                    <div class="flex flex-wrap gap-2 pt-1">
-                        <button type="button" id="btn-register-passkey" onclick="registerLocalPasskey()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer"><i class="fa-solid fa-key mr-1"></i>Register Passkey</button>
-                        <button type="button" id="btn-lock-app" onclick="lockAppWithPasskey()" class="hidden px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold cursor-pointer"><i class="fa-solid fa-lock mr-1"></i>Lock App</button>
-                        <button type="button" id="btn-disable-passkey" onclick="disableLocalPasskey()" class="hidden px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold cursor-pointer">Disable</button>
-                    </div>
+            <div class="p-6 space-y-3">
+                <input type="url" id="quick-link-url" oninput="previewQuickLink()" placeholder="https://careers.company.com/jobs/..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                <div id="quick-link-preview" class="hidden rounded-xl bg-violet-50 border border-violet-200 p-3 text-xs">
+                    <div id="quick-preview-company" class="font-bold text-slate-900"></div>
+                    <div id="quick-preview-role" class="text-slate-600 mt-0.5"></div>
                 </div>
-                <div>
-                    <label class="block font-bold text-slate-700 mb-1">Optional Gemini API Key (for AI Gap Analysis)</label>
-                    <input type="password" id="settings-gemini-key" placeholder="AIza..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs">
-                </div>
-                <div>
-                    <label class="block font-bold text-slate-700 mb-1">Optional Firebase Config JSON (Future Sync)</label>
-                    <textarea id="settings-firebase-json" rows="3" placeholder='{"apiKey":"...","authDomain":"..."}' class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs"></textarea>
-                </div>
-                <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
-                    <button type="button" onclick="closeAuthModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Close</button>
-                    <button type="button" onclick="saveSyncSettings()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer">Save Settings</button>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeQuickLinkModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold cursor-pointer">Cancel</button>
+                    <button type="button" onclick="addApplicationByLink()" class="px-4 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold cursor-pointer">Add Application</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Biometric Lock Screen Overlay -->
-    <div id="biometric-lock-overlay" class="fixed inset-0 z-[90] bg-[#0b1020]/95 backdrop-blur-md hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl border border-slate-200">
-            <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto text-3xl">
-                <i class="fa-solid fa-fingerprint"></i>
+    <!-- Email Reminder Settings Modal (from index 1_3) -->
+    <div id="email-settings-modal" class="fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-slate-900">Email Reminder Preferences</h3>
+                <button type="button" onclick="closeEmailSettings()" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div>
-                <h3 class="text-lg font-extrabold text-slate-900">CareerStack Locked</h3>
-                <p class="text-xs text-slate-500 mt-1">Verify with your device Passkey (Fingerprint / Face ID / Windows Hello) to unlock.</p>
-            </div>
-            <div class="flex flex-col gap-2 pt-2">
-                <button type="button" onclick="unlockWithLocalPasskey()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
-                    <i class="fa-solid fa-unlock-keyhole mr-1.5"></i>Unlock with Biometrics
-                </button>
-                <button type="button" onclick="bypassLockForSession()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold cursor-pointer">
-                    Skip / Disable Lock
-                </button>
+            <div class="p-6 space-y-3 text-xs">
+                <input id="email-user" type="email" placeholder="student@example.com" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 cursor-pointer">
+                    <input id="email-enabled" type="checkbox" class="w-4 h-4 accent-emerald-600">
+                    <span class="font-semibold text-emerald-900">Enable interview &amp; follow-up reminders</span>
+                </label>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeEmailSettings()" class="px-4 py-2 rounded-xl bg-slate-100 font-bold cursor-pointer">Cancel</button>
+                    <button type="button" onclick="saveEmailSettings()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">Save</button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Toast -->
-    <div id="toast" class="fixed bottom-5 right-5 z-[80] bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
-        <span id="toast-message" class="text-xs font-semibold">Ready</span>
-    </div>
-
-    <script>
-        const STORAGE_KEYS = {
-            apps: 'careerstack_applications',
-            solved: 'careerstack_solved_dsa_ids',
-            customDsa: 'careerstack_custom_dsa_problems',
-            topicMemory: 'careerstack_topic_memory',
-            userSeed: 'careerstack_user_seed',
-            customYt: 'careerstack_custom_yt_links',
-            theme: 'careerstack_theme',
-            layout: 'careerstack_pipeline_layout',
-            geminiKey: 'careerstack_gemini_key',
-            firebaseCfg: 'careerstack_firebase_config',
-            passkeyId: 'careerstack_passkey_cred_id'
-        };
-
-        const DSA_TOPICS = [
-            'Arrays', 'Strings', 'Hash Map', 'Sliding Window', 'Two Pointers',
-            'Binary Search', 'Stack', 'Trees', 'Graphs', 'Dynamic Programming'
-        ];
-
-        const DSA_SHEET = [
-            { id: 'p1', title: 'Two Sum', topic: 'Hash Map', difficulty: 'easy', companies: ['Google', 'Amazon', 'Meta'], desc: 'Return indices [i, j] where nums[i] + nums[j] === target.', sample: 'nums=[2,7,11,15], target=9 -> [0,1]', starter: 'function solve(nums, target) {\n  \n}', ref: 'function solve(nums, target) {\n  const m = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    if (m.has(target - nums[i])) return [m.get(target - nums[i]), i];\n    m.set(nums[i], i);\n  }\n  return [];\n}', tests: [{ args: [[2,7,11,15], 9], expected: [0,1] }, { args: [[3,2,4], 6], expected: [1,2] }] },
-            { id: 'p2', title: 'Longest Substring Without Repeating', topic: 'Sliding Window', difficulty: 'medium', companies: ['Amazon', 'Google', 'Microsoft'], desc: 'Return length of longest substring without duplicate characters.', sample: '"abcabcbb" -> 3', starter: 'function solve(s) {\n  \n}', ref: 'function solve(s) {\n  let l = 0, best = 0; const set = new Set();\n  for (let r = 0; r < s.length; r++) { while (set.has(s[r])) set.delete(s[l++]); set.add(s[r]); best = Math.max(best, r - l + 1); }\n  return best;\n}', tests: [{ args: ['abcabcbb'], expected: 3 }, { args: ['bbbbb'], expected: 1 }] },
-            { id: 'p3', title: 'Valid Parentheses', topic: 'Stack', difficulty: 'easy', companies: ['Amazon', 'Stripe'], desc: 'Return true if brackets are balanced.', sample: '"()[]{}" -> true', starter: 'function solve(s) {\n  \n}', ref: 'function solve(s) {\n  const st = [], map = { ")":"(", "]":"[", "}":"{" };\n  for (const c of s) { if (c in map) { if (st.pop() !== map[c]) return false; } else st.push(c); }\n  return st.length === 0;\n}', tests: [{ args: ['()[]{}'], expected: true }, { args: ['(]'], expected: false }] },
-            { id: 'p4', title: 'Search in Rotated Sorted Array', topic: 'Binary Search', difficulty: 'medium', companies: ['Google', 'Meta', 'Uber'], desc: 'Return index of target in rotated sorted array or -1.', sample: '[4,5,6,7,0,1,2], 0 -> 4', starter: 'function solve(nums, target) {\n  \n}', ref: 'function solve(nums, target) {\n  let l = 0, r = nums.length - 1;\n  while (l <= r) { const m = (l + r) >> 1; if (nums[m] === target) return m; if (nums[l] <= nums[m]) { if (nums[l] <= target && target < nums[m]) r = m - 1; else l = m + 1; } else { if (nums[m] < target && target <= nums[r]) l = m + 1; else r = m - 1; } }\n  return -1;\n}', tests: [{ args: [[4,5,6,7,0,1,2], 0], expected: 4 }, { args: [[4,5,6,7,0,1,2], 3], expected: -1 }] },
-            { id: 'p5', title: 'Container With Most Water', topic: 'Two Pointers', difficulty: 'medium', companies: ['Amazon', 'Apple'], desc: 'Return maximum water container area.', sample: '[1,8,6,2,5,4,8,3,7] -> 49', starter: 'function solve(height) {\n  \n}', ref: 'function solve(height) {\n  let l = 0, r = height.length - 1, best = 0;\n  while (l < r) { best = Math.max(best, Math.min(height[l], height[r]) * (r - l)); if (height[l] < height[r]) l++; else r--; }\n  return best;\n}', tests: [{ args: [[1,8,6,2,5,4,8,3,7]], expected: 49 }] },
-            { id: 'p6', title: 'Product of Array Except Self', topic: 'Arrays', difficulty: 'medium', companies: ['Meta', 'Amazon', 'Google'], desc: 'Return prefix/suffix product array without division.', sample: '[1,2,3,4] -> [24,12,8,6]', starter: 'function solve(nums) {\n  \n}', ref: 'function solve(nums) {\n  const n = nums.length, res = Array(n).fill(1);\n  let p = 1; for (let i = 0; i < n; i++) { res[i] = p; p *= nums[i]; }\n  let s = 1; for (let i = n - 1; i >= 0; i--) { res[i] *= s; s *= nums[i]; }\n  return res.map(x => x === 0 ? 0 : x);\n}', tests: [{ args: [[1,2,3,4]], expected: [24,12,8,6] }] },
-            { id: 'p7', title: 'Subarray Sum Equals K', topic: 'Hash Map', difficulty: 'hard', companies: ['Meta', 'Google'], desc: 'Count contiguous subarrays summing to k.', sample: '[1,2,3], 3 -> 2', starter: 'function solve(nums, k) {\n  \n}', ref: 'function solve(nums, k) {\n  const map = new Map([[0,1]]); let sum = 0, ans = 0;\n  for (const x of nums) { sum += x; ans += map.get(sum - k) || 0; map.set(sum, (map.get(sum) || 0) + 1); }\n  return ans;\n}', tests: [{ args: [[1,2,3], 3], expected: 2 }] },
-            { id: 'p8', title: 'Max Depth of Binary Tree (Adjacency)', topic: 'Trees', difficulty: 'easy', companies: ['Microsoft', 'Amazon'], desc: 'Given parent array (-1 for root), return max depth.', sample: '[-1,0,0,1] -> 3', starter: 'function solve(parent) {\n  \n}', ref: 'function solve(parent) {\n  if (!parent.length) return 0;\n  const memo = new Map();\n  const depth = i => { if (memo.has(i)) return memo.get(i); const d = parent[i] === -1 ? 1 : 1 + depth(parent[i]); memo.set(i, d); return d; };\n  return Math.max(...parent.map((_, i) => depth(i)));\n}', tests: [{ args: [[-1,0,0,1]], expected: 3 }] },
-            { id: 'p9', title: 'Course Schedule Cycle Check', topic: 'Graphs', difficulty: 'medium', companies: ['Google', 'Uber', 'Amazon'], desc: 'Return true if prerequisites DAG has no cycle.', sample: '2, [[1,0]] -> true', starter: 'function solve(n, prereqs) {\n  \n}', ref: 'function solve(n, prereqs) {\n  const adj = Array.from({length:n},()=>[]), deg = Array(n).fill(0);\n  for (const [a,b] of prereqs) { adj[b].push(a); deg[a]++; }\n  const q = []; for (let i=0;i<n;i++) if (!deg[i]) q.push(i);\n  let seen = 0; while (q.length) { const u = q.shift(); seen++; for (const v of adj[u]) if (--deg[v]===0) q.push(v); }\n  return seen === n;\n}', tests: [{ args: [2, [[1,0]]], expected: true }, { args: [2, [[1,0],[0,1]]], expected: false }] },
-            { id: 'p10', title: 'Coin Change Minimum Coins', topic: 'Dynamic Programming', difficulty: 'hard', companies: ['Google', 'Amazon', 'Atlassian'], desc: 'Return fewest coins for amount, or -1.', sample: '[1,2,5], 11 -> 3', starter: 'function solve(coins, amount) {\n  \n}', ref: 'function solve(coins, amount) {\n  const dp = Array(amount+1).fill(Infinity); dp[0] = 0;\n  for (let a=1;a<=amount;a++) for (const c of coins) if (a-c>=0) dp[a] = Math.min(dp[a], dp[a-c]+1);\n  return dp[amount] === Infinity ? -1 : dp[amount];\n}', tests: [{ args: [[1,2,5], 11], expected: 3 }, { args: [[2], 3], expected: -1 }] },
-            { id: 'p11', title: 'House Robber DP', topic: 'Dynamic Programming', difficulty: 'easy', companies: ['Amazon', 'Microsoft'], desc: 'Max sum of non-adjacent elements.', sample: '[2,7,9,3,1] -> 12', starter: 'function solve(nums) {\n  \n}', ref: 'function solve(nums) {\n  let p2=0, p1=0; for (const x of nums) { const n = Math.max(p1, p2+x); p2=p1; p1=n; } return p1;\n}', tests: [{ args: [[2,7,9,3,1]], expected: 12 }] },
-            { id: 'p12', title: 'Anagram Check', topic: 'Strings', difficulty: 'easy', companies: ['Stripe', 'Meta'], desc: 'Return true if s and t are anagrams.', sample: '"anagram", "nagaram" -> true', starter: 'function solve(s, t) {\n  \n}', ref: 'function solve(s, t) {\n  if (s.length !== t.length) return false;\n  return s.split("").sort().join("") === t.split("").sort().join("");\n}', tests: [{ args: ['anagram','nagaram'], expected: true }] },
-            { id: 'p13', title: 'Connected Components Count', topic: 'Graphs', difficulty: 'medium', companies: ['Google', 'Meta'], desc: 'Count connected components in undirected graph n, edges.', sample: '5, [[0,1],[1,2],[3,4]] -> 2', starter: 'function solve(n, edges) {\n  \n}', ref: 'function solve(n, edges) {\n  const adj = Array.from({length:n},()=>[]), vis = Array(n).fill(false);\n  for (const [u,v] of edges) { adj[u].push(v); adj[v].push(u); }\n  let comps = 0;\n  const dfs = u => { vis[u]=true; for (const v of adj[u]) if (!vis[v]) dfs(v); };\n  for (let i=0;i<n;i++) if (!vis[i]) { comps++; dfs(i); }\n  return comps;\n}', tests: [{ args: [5, [[0,1],[1,2],[3,4]]], expected: 2 }] },
-            { id: 'p14', title: 'Koko Eating Bananas (Binary Search)', topic: 'Binary Search', difficulty: 'hard', companies: ['Meta', 'Google'], desc: 'Min integer speed k to finish piles in h hours.', sample: '[3,6,7,11], 8 -> 4', starter: 'function solve(piles, h) {\n  \n}', ref: 'function solve(piles, h) {\n  let l = 1, r = Math.max(...piles);\n  const can = k => piles.reduce((s,p)=>s+Math.ceil(p/k),0) <= h;\n  while (l < r) { const m = (l+r)>>1; if (can(m)) r = m; else l = m + 1; }\n  return l;\n}', tests: [{ args: [[3,6,7,11], 8], expected: 4 }] }
-        ];
-
-        const QUIZ_ITEMS = [
-            { q: 'Optimal time complexity for Subarray Sum Equals K using prefix sum + hash map?', opts: ['O(n^2)', 'O(n)', 'O(n log n)', 'O(1)'], ans: 1, exp: 'Prefix sums with a hash map track frequency of (sum - k) in O(n).' },
-            { q: 'When does Kahn’s algorithm fail to visit all vertices in a directed graph?', opts: ['Graph is disconnected', 'Graph contains a cycle', 'Weights are negative', 'Graph is a tree'], ans: 1, exp: 'A cycle prevents in-degree from dropping to 0 for nodes in the cycle.' },
-            { q: 'Why do we iterate capacity in reverse for 0/1 Knapsack 1D DP?', opts: ['To avoid reusing the same item twice', 'To save memory', 'To sort items', 'Not required'], ans: 0, exp: 'Reverse traversal reads states from the previous item row only.' },
-            { q: 'Which technique finds longest unique substring in O(n)?', opts: ['Binary Search', 'Sliding Window + Set', 'Divide & Conquer', 'DFS'], ans: 1, exp: 'Expanding right and shrinking left on duplicates keeps window invariants in O(n).' }
-        ];
-
-        let applications = safeJsonParse(localStorage.getItem(STORAGE_KEYS.apps), []);
-        let solvedIds = safeJsonParse(localStorage.getItem(STORAGE_KEYS.solved), []);
-        let customDsa = safeJsonParse(localStorage.getItem(STORAGE_KEYS.customDsa), []);
-        let topicMemory = safeJsonParse(localStorage.getItem(STORAGE_KEYS.topicMemory), {});
-        let customYtLinks = safeJsonParse(localStorage.getItem(STORAGE_KEYS.customYt), []);
-        let userSeed = localStorage.getItem(STORAGE_KEYS.userSeed) || (() => {
-            const s = String(Math.floor(1000 + Math.random() * 9000));
-            localStorage.setItem(STORAGE_KEYS.userSeed, s);
-            return s;
-        })();
-
-        let currentTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'dark';
-        let pipelineLayout = localStorage.getItem(STORAGE_KEYS.layout) || 'table';
-        let activeArenaAppId = null;
-        let currentProblem = null;
-        let dsaStats = { score: 0, solved: 0, attempted: 0, tier: 'easy' };
-        let quizIndex = 0;
-
-        function safeJsonParse(raw, fallback) {
-            try { return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
-        }
-
-        function escapeHtml(v) {
-            return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        }
-
-        function showToast(msg, type = 'success') {
-            const toast = document.getElementById('toast');
-            const icon = document.getElementById('toast-icon');
-            const text = document.getElementById('toast-message');
-            if (!toast || !text) return;
-            text.textContent = msg;
-            if (icon) icon.className = type === 'error' ? 'fa-solid fa-circle-exclamation text-rose-400' : 'fa-solid fa-circle-check text-emerald-400';
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2800);
-        }
-
-        function saveState() {
-            localStorage.setItem(STORAGE_KEYS.apps, JSON.stringify(applications));
-            localStorage.setItem(STORAGE_KEYS.solved, JSON.stringify(solvedIds));
-            localStorage.setItem(STORAGE_KEYS.customDsa, JSON.stringify(customDsa));
-            localStorage.setItem(STORAGE_KEYS.topicMemory, JSON.stringify(topicMemory));
-            localStorage.setItem(STORAGE_KEYS.customYt, JSON.stringify(customYtLinks));
-        }
-
-        function toggleTheme() {
-            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            localStorage.setItem(STORAGE_KEYS.theme, currentTheme);
-            applyTheme();
-        }
-
-        function applyTheme() {
-            document.body.classList.toggle('light-mode', currentTheme === 'light');
-            const icon = document.getElementById('theme-toggle-icon');
-            if (icon) icon.className = currentTheme === 'light' ? 'fa-solid fa-moon text-indigo-600' : 'fa-solid fa-sun text-amber-400';
-        }
-
-        function setPipelineLayout(mode) {
-            pipelineLayout = mode === 'board' ? 'board' : 'table';
-            localStorage.setItem(STORAGE_KEYS.layout, pipelineLayout);
-            const tBtn = document.getElementById('btn-view-table');
-            const bBtn = document.getElementById('btn-view-board');
-            if (tBtn && bBtn) {
-                tBtn.className = pipelineLayout === 'table' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 cursor-pointer' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 cursor-pointer';
-                bBtn.className = pipelineLayout === 'board' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 cursor-pointer' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 cursor-pointer';
-            }
-            renderDashboardPipeline();
-        }
-
-        function switchTab(tab) {
-            ['dashboard', 'dsa-arena'].forEach(t => {
-                document.getElementById(`view-${t}`)?.classList.toggle('hidden', t !== tab);
-                const btn = document.getElementById(`nav-${t}`);
-                if (btn) btn.className = t === tab
-                    ? 'px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 cursor-pointer flex items-center gap-1.5'
-                    : 'px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer flex items-center gap-1.5';
-            });
-            if (tab === 'dsa-arena') refreshArena();
-        }
-
-        function seedSampleData() {
-            applications = [
-                { id: 'a1', company: 'Google', role: 'SWE Intern', status: 'Interview', date: '2026-12-10', url: 'https://careers.google.com', notes: 'Graphs, DP, Trees', history: [{ status: 'Applied', date: '2026-12-01' }, { status: 'Interview', date: '2026-12-10' }], reflection: null },
-                { id: 'a2', company: 'Stripe', role: 'Backend Intern', status: 'Offer', date: '2026-12-05', url: 'https://stripe.com/jobs', notes: 'APIs, Hash Maps', history: [{ status: 'Applied', date: '2026-12-05' }, { status: 'Offer', date: '2026-12-18' }], reflection: null },
-                { id: 'a3', company: 'Amazon', role: 'SDE Intern', status: 'OA', date: '2026-12-14', url: 'https://amazon.jobs', notes: 'Sliding Window', history: [{ status: 'Applied', date: '2026-12-14' }], reflection: null }
-            ];
-            saveState();
-            renderAll();
-            showToast('Sample applications loaded');
-        }
-
-        function openAppModal(id = null) {
-            document.getElementById('application-form').reset();
-            document.getElementById('form-id').value = '';
-            document.getElementById('form-date').value = new Date().toISOString().split('T')[0];
-            document.getElementById('app-modal-title').textContent = 'Add Application';
-            if (id) {
-                const app = applications.find(a => a.id === id);
-                if (app) {
-                    document.getElementById('app-modal-title').textContent = 'Edit Application';
-                    document.getElementById('form-id').value = app.id;
-                    document.getElementById('form-company').value = app.company;
-                    document.getElementById('form-role').value = app.role;
-                    document.getElementById('form-status').value = app.status;
-                    document.getElementById('form-date').value = app.date;
-                    document.getElementById('form-url').value = app.url || '';
-                    document.getElementById('form-notes').value = app.notes || '';
-                }
-            }
-            document.getElementById('app-modal').classList.remove('hidden');
-        }
-
-        function closeAppModal() { document.getElementById('app-modal').classList.add('hidden'); }
-
-        function handleAppFormSubmit(e) {
-            e.preventDefault();
-            const id = document.getElementById('form-id').value;
-            const company = document.getElementById('form-company').value.trim();
-            const role = document.getElementById('form-role').value.trim();
-            const status = document.getElementById('form-status').value;
-            const date = document.getElementById('form-date').value;
-            const url = document.getElementById('form-url').value.trim();
-            const notes = document.getElementById('form-notes').value.trim();
-
-            let targetId = id;
-            let becameRejected = false;
-            if (id) {
-                const idx = applications.findIndex(a => a.id === id);
-                if (idx !== -1) {
-                    const prev = applications[idx].status;
-                    becameRejected = prev !== 'Rejected' && status === 'Rejected';
-                    applications[idx] = {
-                        ...applications[idx], company, role, status, date, url, notes,
-                        history: [...(applications[idx].history || []), ...(prev !== status ? [{ status, date }] : [])]
-                    };
-                }
-            } else {
-                targetId = 'app_' + Date.now();
-                becameRejected = status === 'Rejected';
-                applications.unshift({ id: targetId, company, role, status, date, url, notes, history: [{ status, date }], reflection: null });
-            }
-            closeAppModal();
-            saveState();
-            renderAll();
-            showToast('Application saved');
-            if (becameRejected) openRejectionModal(targetId);
-        }
-
-        function updateApplicationStatus(id, newStatus) {
-            const app = applications.find(a => a.id === id);
-            if (!app || app.status === newStatus) return;
-            app.status = newStatus;
-            app.history = [...(app.history || []), { status: newStatus, date: new Date().toISOString().split('T')[0] }];
-            saveState();
-            renderAll();
-            showToast(`${app.company} → ${newStatus}`);
-            if (newStatus === 'Rejected') openRejectionModal(id);
-        }
-
-        function deleteApplication(id) {
-            applications = applications.filter(a => a.id !== id);
-            saveState();
-            renderAll();
-            showToast('Application removed');
-        }
-
-        function openRawInputModal() { document.getElementById('raw-input-modal').classList.remove('hidden'); }
-        function closeRawInputModal() { document.getElementById('raw-input-modal').classList.add('hidden'); }
-
-        function parseAndImportRawInput() {
-            const text = (document.getElementById('raw-input-text')?.value || '').trim();
-            if (!text) return showToast('Paste some text first', 'error');
-            const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-            let count = 0;
-            const valid = ['Applied', 'OA', 'Interview', 'Offer', 'Rejected'];
-            for (const line of lines) {
-                const parts = line.split(/[|,-]/).map(s => s.trim()).filter(Boolean);
-                if (!parts.length) continue;
-                const status = valid.find(v => v.toLowerCase() === (parts[2] || '').toLowerCase()) || 'Applied';
-                applications.unshift({
-                    id: 'raw_' + Date.now() + '_' + count,
-                    company: parts[0],
-                    role: parts[1] || 'Software Intern',
-                    status,
-                    date: new Date().toISOString().split('T')[0],
-                    url: '',
-                    notes: 'Imported via Raw Input',
-                    history: [{ status, date: new Date().toISOString().split('T')[0] }],
-                    reflection: null
-                });
-                count++;
-            }
-            closeRawInputModal();
-            saveState();
-            renderAll();
-            showToast(`Imported ${count} application(s)`);
-        }
-
-        function openRejectionModal(appId) {
-            const app = applications.find(a => a.id === appId);
-            if (!app) return;
-            document.getElementById('rejection-app-id').value = appId;
-            document.getElementById('rejection-modal-title').textContent = `${app.company} — Rejection Reflection`;
-            document.getElementById('rejection-user-reason').value = app.reflection?.userReason || '';
-            const aiBox = document.getElementById('rejection-ai-output');
-            if (app.reflection?.aiView) {
-                aiBox.classList.remove('hidden');
-                document.getElementById('rejection-ai-body').textContent = app.reflection.aiView;
-            } else {
-                aiBox.classList.add('hidden');
-            }
-            document.getElementById('rejection-modal').classList.remove('hidden');
-        }
-
-        function ignoreRejectionModal() {
-            document.getElementById('rejection-modal').classList.add('hidden');
-        }
-
-        async function saveAndAnalyzeRejection() {
-            const appId = document.getElementById('rejection-app-id').value;
-            const reason = (document.getElementById('rejection-user-reason')?.value || '').trim();
-            const app = applications.find(a => a.id === appId);
-            if (!app) return;
-
-            const lower = reason.toLowerCase();
-            const detected = DSA_TOPICS.filter(t => lower.includes(t.toLowerCase()) || (t === 'Dynamic Programming' && (lower.includes('dp') || lower.includes('memo'))));
-            const focusTopics = detected.length ? detected : ['Graphs', 'Dynamic Programming'];
-
-            let aiView = `AI Gap View: Focus on ${focusTopics.join(' & ')}. Re-solve 2 medium problems with strict time constraints and verify edge cases before coding.`;
-            const apiKey = (localStorage.getItem(STORAGE_KEYS.geminiKey) || '').trim();
-            if (apiKey) {
-                try {
-                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ contents: [{ parts: [{ text: `Candidate rejected at ${app.company} (${app.role}). Reflection: "${reason}". Give 2 concise sentences comparing AI gap view vs candidate view and name 1-2 DSA topics.` }] }] })
-                    });
-                    if (res.ok) {
-                        const data = await res.json();
-                        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                        if (txt) aiView = txt.trim();
-                    }
-                } catch (_) {}
-            }
-
-            focusTopics.forEach(t => pinTopic(t, true));
-            app.reflection = { userReason: reason || 'Skipped details', aiView, detectedTopics: focusTopics, savedAt: new Date().toISOString() };
-            saveState();
-            renderAll();
-            renderArenaPrep();
-
-            const aiBox = document.getElementById('rejection-ai-output');
-            aiBox.classList.remove('hidden');
-            document.getElementById('rejection-ai-body').textContent = aiView;
-            showToast(`Saved & pinned ${focusTopics.join(', ')} to Focus Memory`);
-        }
-
-        function openDossierModal(appId) {
-            const app = applications.find(a => a.id === appId);
-            if (!app) return;
-            document.getElementById('dossier-title').textContent = `${app.company} — ${app.role}`;
-            const hist = (app.history || []).map(h => `<li class="text-xs text-slate-600">• <strong>${escapeHtml(h.status)}</strong> (${escapeHtml(h.date)})</li>`).join('');
-            const refHtml = app.reflection
-                ? `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs space-y-1">
-                    <div class="font-bold text-rose-700">Your View:</div><div>${escapeHtml(app.reflection.userReason)}</div>
-                    <div class="font-bold text-indigo-700 pt-1">AI View:</div><div>${escapeHtml(app.reflection.aiView)}</div>
-                   </div>`
-                : `<p class="text-xs text-slate-500">No rejection reflection logged.</p>`;
-            document.getElementById('dossier-body').innerHTML = `
-                <div class="text-xs text-slate-500">Status: <strong>${escapeHtml(app.status)}</strong> • Date: ${escapeHtml(app.date)}</div>
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">${escapeHtml(app.notes || 'No notes.')}</div>
-                <div><div class="font-bold mb-1">Status History</div><ul>${hist}</ul></div>
-                <div><div class="font-bold mb-1">Rejection &amp; AI Analysis</div>${refHtml}</div>
-            `;
-            document.getElementById('dossier-modal').classList.remove('hidden');
-        }
-        function closeDossierModal() { document.getElementById('dossier-modal').classList.add('hidden'); }
-
-        function pinTopic(topic, silent = false) {
-            topicMemory[topic] = topicMemory[topic] || { fails: 0, passes: 0, pinned: false, level: 0 };
-            topicMemory[topic].pinned = true;
-            topicMemory[topic].fails = Math.max(topicMemory[topic].fails, 1);
-            topicMemory[topic].level = 0;
-            saveState();
-            renderWeakTopicMemoryBar();
-            if (!silent) showToast(`Pinned "${topic}" to Focus Memory`);
-        }
-
-        function pinWeakTopicFromSelect() {
-            const topic = document.getElementById('pin-topic-select')?.value;
-            if (topic) pinTopic(topic);
-        }
-
-        function clearTopicMemory(topic) {
-            delete topicMemory[topic];
-            saveState();
-            renderWeakTopicMemoryBar();
-            renderArenaPrep();
-            showToast(`Cleared ${topic}`);
-        }
-
-        function renderWeakTopicMemoryBar() {
-            const el = document.getElementById('weak-topic-memory-bar');
-            if (!el) return;
-            const entries = Object.entries(topicMemory).filter(([, v]) => v.pinned || v.fails > v.passes);
-            if (!entries.length) {
-                el.innerHTML = `<span class="text-xs text-slate-500">No weak topics pinned yet. Failing a sandbox test or logging a rejection auto-pins here.</span>`;
-                return;
-            }
-            el.innerHTML = entries.map(([topic, st]) => `
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                    <i class="fa-solid fa-triangle-exclamation"></i>${escapeHtml(topic)} (${st.fails}F / ${st.passes}P)
-                    <button type="button" onclick="clearTopicMemory('${escapeHtml(topic)}')" class="ml-1 hover:text-slate-900 cursor-pointer" title="Clear">✕</button>
-                </span>
-            `).join('');
-        }
-
-        function getAllProblems() { return [...DSA_SHEET, ...customDsa]; }
-
-        function getPersonalizedProblems(company = '') {
-            const all = getAllProblems();
-            const weakSet = new Set(Object.entries(topicMemory).filter(([, v]) => v.pinned || v.fails > v.passes).map(([k]) => k));
-            const co = (company || '').toLowerCase();
-            const hash = id => {
-                let h = 0; const s = userSeed + ':' + id;
-                for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 997;
-                return h;
-            };
-            return [...all].sort((a, b) => {
-                const aScore = (weakSet.has(a.topic) ? 10 : 0) + (co && (a.companies || []).some(c => co.includes(c.toLowerCase())) ? 5 : 0);
-                const bScore = (weakSet.has(b.topic) ? 10 : 0) + (co && (b.companies || []).some(c => co.includes(c.toLowerCase())) ? 5 : 0);
-                if (aScore !== bScore) return bScore - aScore;
-                return hash(a.id) - hash(b.id);
-            });
-        }
-
-        function refreshArena() {
-            document.getElementById('arena-seed-badge').textContent = `Seed: #${userSeed}`;
-            const sel = document.getElementById('arena-app-selector');
-            if (sel) {
-                if (!applications.length) {
-                    sel.innerHTML = `<option value="">General Prep</option>`;
-                } else {
-                    if (!activeArenaAppId || !applications.some(a => a.id === activeArenaAppId)) activeArenaAppId = applications[0].id;
-                    sel.innerHTML = applications.map(a => `<option value="${a.id}" ${a.id === activeArenaAppId ? 'selected' : ''}>${escapeHtml(a.company)} — ${escapeHtml(a.role)}</option>`).join('');
-                }
-            }
-            renderWeakTopicMemoryBar();
-            renderArenaPrep();
-            if (!currentProblem) pickNextAdaptiveProblem(true);
-            renderConceptQuiz();
-        }
-
-        function selectArenaApp(id) { activeArenaAppId = id; renderArenaPrep(); }
-
-        function switchArenaSubtab(sub) {
-            ['prep', 'dsa', 'quiz'].forEach(s => {
-                document.getElementById(`arena-subtab-${s}`)?.classList.toggle('hidden', s !== sub);
-                const btn = document.getElementById(`subtab-${s}-btn`);
-                if (btn) btn.className = s === sub ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white cursor-pointer' : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 cursor-pointer';
-            });
-        }
-
-        function renderArenaPrep() {
-            const app = applications.find(a => a.id === activeArenaAppId);
-            const company = app?.company || 'Target Company';
-            document.getElementById('arena-title').textContent = `${company} — Precision Prep & Adaptive DSA`;
-            const weakEntries = Object.entries(topicMemory).filter(([, v]) => v.pinned || v.fails > v.passes);
-            const weakTopic = weakEntries[0]?.[0] || 'Graphs';
-            document.getElementById('arena-video-context').textContent = `Focus: ${company} rounds + weak topic "${weakTopic}"`;
-            const ytSearch = document.getElementById('arena-yt-search-link');
-            if (ytSearch) ytSearch.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(company + ' ' + weakTopic + ' DSA interview')}`;
-
-            const builtInCards = [
-                { title: `${company} OA & Coding Round Breakdown`, tag: company, url: `https://www.youtube.com/results?search_query=${encodeURIComponent(company + ' OA coding interview')}`, custom: false },
-                { title: `${weakTopic} Deep Dive (Weak-Topic Pivot)`, tag: weakTopic, url: `https://www.youtube.com/results?search_query=${encodeURIComponent(weakTopic + ' DSA interview problems')}`, custom: false },
-                { title: `Recent SDE Intern Interview Experiences`, tag: 'Experiences', url: `https://www.youtube.com/results?search_query=${encodeURIComponent(company + ' software engineer intern interview experience')}`, custom: false }
-            ];
-            const customCards = customYtLinks.map((c, idx) => ({ ...c, custom: true, idx }));
-            const cards = [...customCards, ...builtInCards].slice(0, 6);
-
-            document.getElementById('arena-video-grid').innerHTML = cards.map(c => `
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between gap-3">
-                    <div class="flex items-center justify-between">
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-600 border border-rose-200"><i class="fa-brands fa-youtube mr-1"></i>${escapeHtml(c.tag || 'Prep')}</span>
-                        ${c.custom ? `<button type="button" onclick="deleteCustomYt(${c.idx})" class="text-xs text-rose-500 hover:underline cursor-pointer">Delete</button>` : ''}
-                    </div>
-                    <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-slate-900 hover:text-indigo-600">${escapeHtml(c.title)}</a>
-                </div>
-            `).join('');
-
-            const probs = getPersonalizedProblems(company);
-            const solvedCount = probs.filter(p => solvedIds.includes(p.id)).length;
-            document.getElementById('arena-sheet-progress').textContent = `${solvedCount} / ${probs.length} Solved`;
-            document.getElementById('arena-sheet-body').innerHTML = probs.map(p => `
-                <tr>
-                    <td class="py-3 px-5"><input type="checkbox" ${solvedIds.includes(p.id) ? 'checked' : ''} onchange="toggleSolved('${p.id}')" class="w-4 h-4 accent-emerald-600 cursor-pointer"></td>
-                    <td class="py-3 px-5 font-bold text-slate-900">${escapeHtml(p.title)}</td>
-                    <td class="py-3 px-5 text-xs text-slate-500">${escapeHtml(p.topic)}</td>
-                    <td class="py-3 px-5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-50 text-indigo-700">${escapeHtml(p.difficulty)}</span></td>
-                    <td class="py-3 px-5 text-right"><button type="button" onclick="loadProblem('${p.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold cursor-pointer">Solve In-App</button></td>
-                </tr>
-            `).join('');
-        }
-
-        function toggleSolved(id) {
-            solvedIds = solvedIds.includes(id) ? solvedIds.filter(x => x !== id) : [...solvedIds, id];
-            saveState();
-            renderArenaPrep();
-            renderMomentum();
-        }
-
-        function loadProblem(id) {
-            const p = getAllProblems().find(x => x.id === id);
-            if (!p) return;
-            currentProblem = p;
-            switchArenaSubtab('dsa');
-            document.getElementById('dsa-q-title').textContent = p.title;
-            document.getElementById('dsa-q-badge').textContent = (p.difficulty || 'easy').toUpperCase();
-            document.getElementById('dsa-q-topic').textContent = `Topic: ${p.topic}`;
-            document.getElementById('dsa-q-desc').textContent = p.desc;
-            document.getElementById('dsa-q-sample').textContent = p.sample || '';
-            document.getElementById('dsa-code-editor').value = p.starter || 'function solve(input) {\n  \n}';
-            document.getElementById('dsa-stat-topic').textContent = p.topic;
-        }
-
-        function resetDsaStarterCode() { if (currentProblem) document.getElementById('dsa-code-editor').value = currentProblem.starter; }
-        function fillDsaReferenceHint() { if (currentProblem?.ref) document.getElementById('dsa-code-editor').value = currentProblem.ref; }
-
-        function pickNextAdaptiveProblem(silent = false) {
-            const app = applications.find(a => a.id === activeArenaAppId);
-            const pool = getPersonalizedProblems(app?.company);
-            const curTopic = currentProblem?.topic;
-            const st = curTopic ? topicMemory[curTopic] : null;
-            let targetDiff = dsaStats.tier;
-            if (st) {
-                if (st.fails > st.passes) targetDiff = 'easy';
-                else if (st.passes >= 2) targetDiff = 'hard';
-                else if (st.passes >= 1) targetDiff = 'medium';
-            }
-            const next = pool.find(p => p.id !== currentProblem?.id && p.difficulty === targetDiff) || pool.find(p => p.id !== currentProblem?.id) || pool[0];
-            loadProblem(next.id);
-            if (!silent) showToast(`Adaptive next: ${next.title} (${next.difficulty})`);
-        }
-
-        function runAdaptiveDsaSubmission() {
-            if (!currentProblem) return;
-            const code = document.getElementById('dsa-code-editor').value;
-            const out = document.getElementById('dsa-run-output');
-            dsaStats.attempted++;
-            const topic = currentProblem.topic || 'Arrays';
-            topicMemory[topic] = topicMemory[topic] || { fails: 0, passes: 0, pinned: false, level: 0 };
-
-            let passed = 0;
-            const tests = currentProblem.tests || [];
-            let errMsg = '';
-            try {
-                const fn = new Function(`${code}\nreturn typeof solve === 'function' ? solve : null;`)();
-                if (!fn) throw new Error('Define function solve(...)');
-                for (const t of tests) {
-                    const res = fn(...safeJsonParse(JSON.stringify(t.args), []));
-                    if (JSON.stringify(res) === JSON.stringify(t.expected)) passed++;
-                }
-            } catch (err) { errMsg = err.message; }
-
-            if (!errMsg && passed === tests.length && tests.length > 0) {
-                dsaStats.solved++;
-                dsaStats.score += 15;
-                dsaStats.tier = dsaStats.tier === 'easy' ? 'medium' : 'hard';
-                topicMemory[topic].passes++;
-                if (topicMemory[topic].passes >= topicMemory[topic].fails + 2) topicMemory[topic].pinned = false;
-                if (!solvedIds.includes(currentProblem.id)) solvedIds.push(currentProblem.id);
-                out.innerHTML = `<span class="text-emerald-600 font-bold">Passed ${passed}/${tests.length} tests! +15 XP — escalating ${escapeHtml(topic)} difficulty.</span>`;
-                showToast('+15 XP! Test suite passed');
-            } else {
-                dsaStats.tier = 'easy';
-                topicMemory[topic].fails++;
-                topicMemory[topic].pinned = true;
-                out.innerHTML = `<span class="text-rose-600 font-bold">${escapeHtml(errMsg || `Passed ${passed}/${tests.length} tests.`)} Pinned "${escapeHtml(topic)}" to Focus Memory &amp; pivoted to basics.</span>`;
-                showToast(`Pinned ${topic} to Focus Memory`, 'error');
-            }
-            document.getElementById('dsa-stat-tier').textContent = dsaStats.tier.toUpperCase();
-            document.getElementById('dsa-stat-score').textContent = `${dsaStats.score} pts`;
-            document.getElementById('dsa-stat-solved').textContent = `${dsaStats.solved} / ${dsaStats.attempted}`;
-            saveState();
-            renderWeakTopicMemoryBar();
-            renderMomentum();
-        }
-
-        function openCustomDsaModal() { document.getElementById('custom-dsa-modal').classList.remove('hidden'); }
-        function closeCustomDsaModal() { document.getElementById('custom-dsa-modal').classList.add('hidden'); }
-
-        function fillAiSmartDraft() {
-            const topic = document.getElementById('custom-dsa-topic').value;
-            document.getElementById('custom-dsa-title').value = `${topic} Custom Challenge`;
-            document.getElementById('custom-dsa-desc').value = `Return the length of the array for ${topic} practice.`;
-            document.getElementById('custom-dsa-starter').value = `function solve(nums) {\n  // ${topic} solution\n  return nums.length;\n}`;
-            document.getElementById('custom-dsa-tests').value = '[{"args":[[1,2,3,4]],"expected":4}]';
-            showToast('AI draft populated');
-        }
-
-        function saveCustomDsaProblem(e) {
-            e.preventDefault();
-            const tests = safeJsonParse(document.getElementById('custom-dsa-tests').value, []);
-            const prob = {
-                id: 'c_' + Date.now(),
-                title: document.getElementById('custom-dsa-title').value.trim(),
-                topic: document.getElementById('custom-dsa-topic').value,
-                difficulty: document.getElementById('custom-dsa-diff').value,
-                companies: ['Custom'],
-                desc: document.getElementById('custom-dsa-desc').value.trim(),
-                sample: 'Custom test case',
-                starter: document.getElementById('custom-dsa-starter').value,
-                ref: document.getElementById('custom-dsa-starter').value,
-                tests: Array.isArray(tests) && tests.length ? tests : [{ args: [[1,2]], expected: 2 }]
-            };
-            customDsa.unshift(prob);
-            saveState();
-            closeCustomDsaModal();
-            renderArenaPrep();
-            loadProblem(prob.id);
-            showToast('Custom problem added');
-        }
-
-        function openCustomYtModal() { document.getElementById('custom-yt-modal').classList.remove('hidden'); }
-        function closeCustomYtModal() { document.getElementById('custom-yt-modal').classList.add('hidden'); }
-
-        function saveCustomYtLink(e) {
-            e.preventDefault();
-            customYtLinks.unshift({
-                title: document.getElementById('custom-yt-title').value.trim(),
-                url: document.getElementById('custom-yt-url').value.trim(),
-                tag: document.getElementById('custom-yt-topic').value.trim() || 'Custom'
-            });
-            saveState();
-            closeCustomYtModal();
-            renderArenaPrep();
-            showToast('Custom YouTube link saved');
-        }
-
-        function deleteCustomYt(idx) {
-            customYtLinks.splice(idx, 1);
-            saveState();
-            renderArenaPrep();
-            showToast('Removed custom link');
-        }
-
-        function renderConceptQuiz() {
-            const item = QUIZ_ITEMS[quizIndex % QUIZ_ITEMS.length];
-            document.getElementById('quiz-progress-text').textContent = `Question ${(quizIndex % QUIZ_ITEMS.length) + 1} of ${QUIZ_ITEMS.length}`;
-            document.getElementById('concept-quiz-container').innerHTML = `
-                <div class="font-bold text-sm text-slate-900">${escapeHtml(item.q)}</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    ${item.opts.map((o, i) => `<button type="button" onclick="answerQuiz(${i})" class="p-3 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 text-left text-xs font-semibold cursor-pointer">${escapeHtml(o)}</button>`).join('')}
-                </div>
-                <div id="quiz-feedback" class="text-xs text-slate-500"></div>
-                <div id="quiz-next-wrap" class="hidden pt-2">
-                    <button type="button" onclick="nextConceptQuiz()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">Next Question <i class="fa-solid fa-arrow-right ml-1"></i></button>
-                </div>
-            `;
-        }
-
-        function answerQuiz(i) {
-            const item = QUIZ_ITEMS[quizIndex % QUIZ_ITEMS.length];
-            const fb = document.getElementById('quiz-feedback');
-            if (i === item.ans) {
-                fb.innerHTML = `<span class="text-emerald-600 font-bold">Correct!</span> ${escapeHtml(item.exp)}`;
-                showToast('Concept check passed');
-            } else {
-                fb.innerHTML = `<span class="text-rose-600 font-bold">Not quite.</span> ${escapeHtml(item.exp)}`;
-            }
-            document.getElementById('quiz-next-wrap')?.classList.remove('hidden');
-        }
-
-        function nextConceptQuiz() {
-            quizIndex++;
-            renderConceptQuiz();
-        }
-
-        function resetConceptQuiz() { quizIndex = 0; renderConceptQuiz(); }
-
-        function openAuthModal() {
-            document.getElementById('settings-gemini-key').value = localStorage.getItem(STORAGE_KEYS.geminiKey) || '';
-            document.getElementById('settings-firebase-json').value = localStorage.getItem(STORAGE_KEYS.firebaseCfg) || '';
-            updatePasskeyUI();
-            document.getElementById('auth-modal').classList.remove('hidden');
-        }
-        function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
-
-        function updatePasskeyUI() {
-            const status = document.getElementById('webauthn-status-text');
-            const regBtn = document.getElementById('btn-register-passkey');
-            const lockBtn = document.getElementById('btn-lock-app');
-            const disBtn = document.getElementById('btn-disable-passkey');
-            const credId = localStorage.getItem(STORAGE_KEYS.passkeyId);
-            const supported = Boolean(window.isSecureContext && window.PublicKeyCredential && navigator.credentials);
-            if (status) {
-                if (!supported) {
-                    status.textContent = 'WebAuthn requires HTTPS (GitHub Pages / localhost).';
-                } else if (credId) {
-                    status.textContent = 'Passkey Lock enabled on this device.';
-                } else {
-                    status.textContent = 'HTTPS & WebAuthn available — ready to register.';
-                }
-            }
-            if (regBtn) regBtn.classList.toggle('hidden', !supported);
-            if (lockBtn) lockBtn.classList.toggle('hidden', !(supported && credId));
-            if (disBtn) disBtn.classList.toggle('hidden', !credId);
-        }
-
-        function bufToBase64Url(buf) {
-            const bytes = new Uint8Array(buf);
-            let bin = '';
-            bytes.forEach(b => bin += String.fromCharCode(b));
-            return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-        }
-
-        function base64UrlToBuf(b64u) {
-            const b64 = b64u.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(b64u.length / 4) * 4, '=');
-            const bin = atob(b64);
-            const out = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-            return out.buffer;
-        }
-
-        async function registerLocalPasskey() {
-            if (!window.isSecureContext || !window.PublicKeyCredential || !navigator.credentials) {
-                return showToast('Passkeys require HTTPS or localhost.', 'error');
-            }
-            try {
-                const challenge = crypto.getRandomValues(new Uint8Array(32));
-                const userId = crypto.getRandomValues(new Uint8Array(16));
-                const cred = await navigator.credentials.create({
-                    publicKey: {
-                        challenge,
-                        rp: { name: 'CareerStack Pro' },
-                        user: { id: userId, name: 'careerstack-user', displayName: 'CareerStack User' },
-                        pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
-                        authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'preferred' },
-                        timeout: 60000
-                    }
-                });
-                if (cred && cred.rawId) {
-                    localStorage.setItem(STORAGE_KEYS.passkeyId, bufToBase64Url(cred.rawId));
-                    updatePasskeyUI();
-                    showToast('Biometric Passkey registered!');
-                }
-            } catch (err) {
-                showToast('Passkey registration cancelled or unavailable.', 'error');
-            }
-        }
-
-        function lockAppWithPasskey() {
-            if (!localStorage.getItem(STORAGE_KEYS.passkeyId)) return showToast('Register a passkey first.', 'error');
-            closeAuthModal();
-            document.getElementById('biometric-lock-overlay')?.classList.remove('hidden');
-        }
-
-        async function unlockWithLocalPasskey() {
-            const credId = localStorage.getItem(STORAGE_KEYS.passkeyId);
-            if (!credId) {
-                document.getElementById('biometric-lock-overlay')?.classList.add('hidden');
-                return;
-            }
-            try {
-                const challenge = crypto.getRandomValues(new Uint8Array(32));
-                await navigator.credentials.get({
-                    publicKey: {
-                        challenge,
-                        allowCredentials: [{ id: base64UrlToBuf(credId), type: 'public-key' }],
-                        userVerification: 'preferred',
-                        timeout: 60000
-                    }
-                });
-                document.getElementById('biometric-lock-overlay')?.classList.add('hidden');
-                showToast('Unlocked with biometrics');
-            } catch (err) {
-                showToast('Biometric verification cancelled.', 'error');
-            }
-        }
-
-        function disableLocalPasskey() {
-            localStorage.removeItem(STORAGE_KEYS.passkeyId);
-            updatePasskeyUI();
-            showToast('Passkey lock disabled');
-        }
-
-        function bypassLockForSession() {
-            disableLocalPasskey();
-            document.getElementById('biometric-lock-overlay')?.classList.add('hidden');
-        }
-
-        function saveSyncSettings() {
-            const key = (document.getElementById('settings-gemini-key')?.value || '').trim();
-            const fbRaw = (document.getElementById('settings-firebase-json')?.value || '').trim();
-            localStorage.setItem(STORAGE_KEYS.geminiKey, key);
-            localStorage.setItem(STORAGE_KEYS.firebaseCfg, fbRaw);
-            try {
-                if (fbRaw) {
-                    const cfg = JSON.parse(fbRaw);
-                    if (cfg && cfg.apiKey) document.getElementById('auth-header-label').textContent = 'Cloud Ready';
-                }
-            } catch (_) {
-                showToast('Invalid Firebase JSON; saved Gemini key only.', 'error');
-            }
-            closeAuthModal();
-            showToast('Settings saved');
-        }
-
-        function exportData() {
-            const blob = new Blob([JSON.stringify({ applications, solvedIds, customDsa, topicMemory, customYtLinks }, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url; a.download = 'careerstack-pro-backup.json'; a.click();
-            URL.revokeObjectURL(url);
-            showToast('Exported JSON');
-        }
-
-        function importData(e) {
-            const f = e.target?.files?.[0];
-            if (!f) return;
-            const r = new FileReader();
-            r.onload = () => {
-                try {
-                    const d = JSON.parse(String(r.result || '{}'));
-                    if (Array.isArray(d.applications)) applications = d.applications;
-                    if (Array.isArray(d.solvedIds)) solvedIds = d.solvedIds;
-                    if (Array.isArray(d.customDsa)) customDsa = d.customDsa;
-                    if (d.topicMemory) topicMemory = d.topicMemory;
-                    if (Array.isArray(d.customYtLinks)) customYtLinks = d.customYtLinks;
-                    saveState(); renderAll(); showToast('Imported backup');
-                } catch { showToast('Invalid JSON backup', 'error'); }
-            };
-            r.readAsText(f);
-        }
-
+    <!-- Sync, Auth & Settings Modal -->
+<!-- ... existing code ... -->
         function updateStats() {
             document.getElementById('stat-total').textContent = applications.length;
             document.getElementById('stat-active').textContent = applications.filter(a => ['Applied', 'OA'].includes(a.status)).length;
             document.getElementById('stat-interviews').textContent = applications.filter(a => a.status === 'Interview').length;
             document.getElementById('stat-offers').textContent = applications.filter(a => a.status === 'Offer').length;
             document.getElementById('stat-rejected').textContent = applications.filter(a => a.status === 'Rejected').length;
+            updateIntelligencePanel();
+        }
+
+        function updateIntelligencePanel() {
+            const total = applications.length;
+            const interviews = applications.filter(a => a.status === 'Interview').length;
+            const offers = applications.filter(a => a.status === 'Offer').length;
+            const ht = document.getElementById('health-title');
+            const hs = document.getElementById('health-summary');
+            if (ht && hs) {
+                if (!total) {
+                    ht.textContent = 'Ready to launch';
+                    hs.textContent = 'Add applications or load sample data to unlock diagnostics.';
+                } else if (interviews > 0 || offers > 0) {
+                    ht.textContent = 'Strong interview traction';
+                    hs.textContent = `${interviews} interview round(s) and ${offers} offer(s) active.`;
+                } else {
+                    ht.textContent = 'Building momentum';
+                    hs.textContent = `${total} application(s) tracked. Keep practicing weak DSA topics.`;
+                }
+            }
+            const na = document.getElementById('next-actions-list');
+            if (na) {
+                const top = applications.slice(0, 2);
+                na.innerHTML = top.length
+                    ? top.map(a => `<div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100"><span class="font-bold text-slate-800 truncate">${escapeHtml(a.company)}</span><button type="button" onclick="activeArenaAppId='${a.id}';switchTab('dsa-arena')" class="text-[10px] font-bold text-indigo-600 cursor-pointer">Prep</button></div>`).join('')
+                    : 'No urgent actions.';
+            }
+            const fc = document.getElementById('funnel-content');
+            if (fc) {
+                const resp = interviews + offers;
+                const pct = total ? Math.round((resp / total) * 100) : 0;
+                fc.innerHTML = `
+                    <div class="flex justify-between"><span>Applied</span><strong>${total}</strong></div>
+                    <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-indigo-500" style="width:${total ? 100 : 0}%"></div></div>
+                    <div class="flex justify-between"><span>Interviews / Offers</span><strong>${resp} (${pct}%)</strong></div>
+                    <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-emerald-500" style="width:${pct}%"></div></div>
+                `;
+            }
+        }
+
+        function openQuickLinkModal() {
+            document.getElementById('quick-link-url').value = '';
+            document.getElementById('quick-link-preview').classList.add('hidden');
+            document.getElementById('quick-link-modal').classList.remove('hidden');
+        }
+        function closeQuickLinkModal() { document.getElementById('quick-link-modal').classList.add('hidden'); }
+        function parseQuickUrl(raw) {
+            try {
+                const u = new URL(raw);
+                let co = (u.hostname.replace(/^www\./, '').split('.')[0] || 'Company');
+                co = co.charAt(0).toUpperCase() + co.slice(1);
+                const role = (u.pathname.split('/').filter(Boolean).pop() || 'Software Intern').replace(/[-_]/g, ' ');
+                return { company: co, role };
+            } catch {
+                return { company: 'New Company', role: 'Software Intern' };
+            }
+        }
+        function previewQuickLink() {
+            const url = (document.getElementById('quick-link-url')?.value || '').trim();
+            const box = document.getElementById('quick-link-preview');
+            if (!url) return box.classList.add('hidden');
+            const p = parseQuickUrl(url);
+            document.getElementById('quick-preview-company').textContent = p.company;
+            document.getElementById('quick-preview-role').textContent = p.role;
+            box.classList.remove('hidden');
+        }
+        function addApplicationByLink() {
+            const url = (document.getElementById('quick-link-url')?.value || '').trim();
+            if (!url) return showToast('Enter a valid URL', 'error');
+            const p = parseQuickUrl(url);
+            const today = new Date().toISOString().split('T')[0];
+            applications.unshift({ id: 'link_' + Date.now(), company: p.company, role: p.role, status: 'Applied', date: today, url, notes: 'Added by link', history: [{ status: 'Applied', date: today }], reflection: null });
+            closeQuickLinkModal();
+            saveState();
+            renderAll();
+            showToast(`Added ${p.company} from link!`);
+        }
+
+        let emailPrefs = safeJsonParse(localStorage.getItem('careerstack_email_settings'), { enabled: false, userEmail: '' });
+        function openEmailSettings() {
+            document.getElementById('email-user').value = emailPrefs.userEmail || '';
+            document.getElementById('email-enabled').checked = Boolean(emailPrefs.enabled);
+            document.getElementById('email-settings-modal').classList.remove('hidden');
+        }
+        function closeEmailSettings() { document.getElementById('email-settings-modal').classList.add('hidden'); }
+        function saveEmailSettings() {
+            emailPrefs = { userEmail: (document.getElementById('email-user')?.value || '').trim(), enabled: Boolean(document.getElementById('email-enabled')?.checked) };
+            localStorage.setItem('careerstack_email_settings', JSON.stringify(emailPrefs));
+            updateEmailStatusText();
+            closeEmailSettings();
+            showToast('Email preferences saved');
+        }
+        function updateEmailStatusText() {
+            const el = document.getElementById('email-status-card');
+            if (!el) return;
+            el.innerHTML = (emailPrefs.enabled && emailPrefs.userEmail)
+                ? `<i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>Reminders active for <strong>${escapeHtml(emailPrefs.userEmail)}</strong>.`
+                : 'Email reminders are not configured yet.';
+        }
+        function runReminderCheck() {
+            const active = applications.filter(a => a.status === 'Interview' || a.status === 'OA').length;
+            showToast(active ? `${active} active OA/Interview reminder(s) checked.` : 'No pending reminders.');
         }
 
         function renderMomentum() {
-            const el = document.getElementById('momentum-heatmap');
-            if (!el) return;
-            const counts = {};
-            applications.forEach(a => { if (a.date) counts[a.date] = (counts[a.date] || 0) + 1; });
-            const today = new Date();
-            let activeDays = 0;
-            const cells = [];
-            for (let i = 27; i >= 0; i--) {
-                const d = new Date(today); d.setDate(today.getDate() - i);
-                const k = d.toISOString().split('T')[0];
-                const c = counts[k] || 0;
-                if (c > 0) activeDays++;
-                const bg = c === 0 ? 'bg-slate-100 border-slate-200' : c === 1 ? 'bg-indigo-300 border-indigo-400' : 'bg-emerald-500 border-emerald-600';
-                cells.push(`<div title="${k}: ${c}" class="h-5 rounded-md border ${bg}"></div>`);
-            }
-            el.innerHTML = cells.join('');
-            document.getElementById('momentum-streak-days').textContent = `${activeDays} Days Active`;
-            document.getElementById('momentum-dsa-solved').textContent = `${solvedIds.length} DSA Solved`;
-        }
-
-        function renderDashboardPipeline() {
-            const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
-            const f = document.getElementById('filter-status')?.value || 'ALL';
-            const list = applications.filter(a => (!q || a.company.toLowerCase().includes(q) || a.role.toLowerCase().includes(q)) && (f === 'ALL' || a.status === f));
-
-            const tableWrap = document.getElementById('pipeline-table-wrapper');
-            const boardWrap = document.getElementById('pipeline-board-wrapper');
-            const empty = document.getElementById('empty-state');
-
-            if (pipelineLayout === 'board') {
-                tableWrap.classList.add('hidden');
-                boardWrap.classList.remove('hidden');
-                boardWrap.classList.add('grid');
-                const cols = ['Applied', 'OA', 'Interview', 'Offer', 'Rejected'];
-                boardWrap.innerHTML = cols.map(col => {
-                    const items = list.filter(a => a.status === col);
-                    return `<div class="kanban-col bg-white rounded-2xl border border-slate-200/80 p-3 space-y-2.5 min-h-[260px]" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="event.preventDefault();this.classList.remove('drag-over');updateApplicationStatus(event.dataTransfer.getData('text/plain'),'${col}')">
-                        <div class="flex items-center justify-between text-xs font-extrabold uppercase text-slate-600 pb-1 border-b border-slate-100"><span>${col}</span><span>${items.length}</span></div>
-                        ${items.map(a => `<div draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${a.id}')" class="p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-grab space-y-1">
-                            <div class="font-bold text-xs text-slate-900">${escapeHtml(a.company)}</div>
-                            <div class="text-[11px] text-slate-500">${escapeHtml(a.role)}</div>
-                            <div class="flex gap-2 pt-1"><button type="button" onclick="openDossierModal('${a.id}')" class="text-[10px] font-bold text-indigo-600 cursor-pointer">Dossier</button><button type="button" onclick="openAppModal('${a.id}')" class="text-[10px] font-bold text-slate-500 cursor-pointer">Edit</button></div>
-                        </div>`).join('')}
-                    </div>`;
-                }).join('');
-                return;
-            }
-
-            boardWrap.classList.add('hidden');
-            boardWrap.classList.remove('grid');
-            tableWrap.classList.remove('hidden');
-
-            if (!list.length) {
-                document.getElementById('application-table-body').innerHTML = '';
-                document.getElementById('application-mobile-cards').innerHTML = '';
-                empty.classList.remove('hidden');
-                return;
-            }
-            empty.classList.add('hidden');
-
-            document.getElementById('application-table-body').innerHTML = list.map(a => `
-                <tr class="hover:bg-slate-50/75">
-                    <td class="py-3.5 px-5"><div class="font-bold text-slate-900">${escapeHtml(a.company)}</div><div class="text-xs text-slate-500">${escapeHtml(a.role)}</div></td>
-                    <td class="py-3.5 px-5 text-xs text-slate-600">${escapeHtml(a.date)}</td>
-                    <td class="py-3.5 px-5">
-                        <select onchange="updateApplicationStatus('${a.id}', this.value)" class="px-2.5 py-1 rounded-full text-xs font-bold border border-slate-200 bg-slate-50">
-                            ${['Applied','OA','Interview','Offer','Rejected'].map(s => `<option value="${s}" ${a.status===s?'selected':''}>${s}</option>`).join('')}
-                        </select>
-                    </td>
-                    <td class="py-3.5 px-5 text-xs">${a.reflection ? `<button type="button" onclick="openRejectionModal('${a.id}')" class="text-rose-600 font-bold cursor-pointer">View AI Gap</button>` : (a.status === 'Rejected' ? `<button type="button" onclick="openRejectionModal('${a.id}')" class="text-amber-500 font-bold cursor-pointer hover:underline">Reflect</button>` : `<span class="text-slate-400">—</span>`)}</td>
-                    <td class="py-3.5 px-5 text-right space-x-1.5">
-                        <button type="button" onclick="activeArenaAppId='${a.id}';switchTab('dsa-arena')" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold cursor-pointer">Prep</button>
-                        <button type="button" onclick="openDossierModal('${a.id}')" class="p-1.5 text-slate-500 hover:text-indigo-600 cursor-pointer"><i class="fa-solid fa-folder-open"></i></button>
-                        <button type="button" onclick="openAppModal('${a.id}')" class="p-1.5 text-slate-500 hover:text-amber-600 cursor-pointer"><i class="fa-solid fa-pen"></i></button>
-                        <button type="button" onclick="deleteApplication('${a.id}')" class="p-1.5 text-slate-500 hover:text-rose-600 cursor-pointer"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>
-            `).join('');
-
-            document.getElementById('application-mobile-cards').innerHTML = list.map(a => `
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-                    <div class="flex items-start justify-between gap-2">
-                        <div><div class="font-bold text-sm text-slate-900">${escapeHtml(a.company)}</div><div class="text-xs text-slate-500">${escapeHtml(a.role)} • ${escapeHtml(a.date)}</div></div>
-                        <select onchange="updateApplicationStatus('${a.id}', this.value)" class="px-2 py-1 rounded-full text-[11px] font-bold border border-slate-200 bg-white">
-                            ${['Applied','OA','Interview','Offer','Rejected'].map(s => `<option value="${s}" ${a.status===s?'selected':''}>${s}</option>`).join('')}
-                        </select>
-                    </div>
-                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
-                        <button type="button" onclick="activeArenaAppId='${a.id}';switchTab('dsa-arena')" class="flex-1 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold">Prep Hub</button>
-                        <button type="button" onclick="openDossierModal('${a.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold">Dossier</button>
-                        <button type="button" onclick="openAppModal('${a.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold">Edit</button>
-                        <button type="button" onclick="deleteApplication('${a.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-rose-600 text-xs font-bold">Del</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderAll() {
-            updateStats();
-            renderMomentum();
-            renderDashboardPipeline();
-            renderWeakTopicMemoryBar();
-        }
-
+<!-- ... existing code ... -->
         document.addEventListener('DOMContentLoaded', () => {
             applyTheme();
             setPipelineLayout(pipelineLayout);
+            updateEmailStatusText();
             renderAll();
             refreshArena();
-            ['app-modal', 'raw-input-modal', 'rejection-modal', 'dossier-modal', 'custom-dsa-modal', 'custom-yt-modal', 'auth-modal'].forEach(id => {
+            ['app-modal', 'raw-input-modal', 'rejection-modal', 'dossier-modal', 'custom-dsa-modal', 'custom-yt-modal', 'quick-link-modal', 'email-settings-modal', 'auth-modal'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.addEventListener('click', e => { if (e.target === el) el.classList.add('hidden'); });
             });
